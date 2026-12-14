@@ -1,0 +1,4 @@
+$ go run . coffee.csv
+# tally
+./main.go:86:3: cannot assign to struct field totals[s.Store].Sales in map
+./main.go:87:3: cannot assign to struct field totals[s.Store].Revenue in map

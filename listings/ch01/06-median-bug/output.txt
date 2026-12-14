@@ -1,0 +1,6 @@
+$ go test
+--- FAIL: TestMedianLeavesInputAlone (0.00s)
+    median_test.go:30: Median modified its input: before [3 1 2], after [1 2 3]
+FAIL
+exit status 1
+FAIL	stats	0.00s

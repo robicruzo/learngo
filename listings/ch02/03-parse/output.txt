@@ -1,0 +1,6 @@
+$ go run . coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+read 633 sales; first: {Date:2026-01-01 Store:Downtown Product:latte Qty:11 UnitPrice:4.2}

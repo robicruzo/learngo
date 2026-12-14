@@ -1,0 +1,6 @@
+$ go test
+--- FAIL: TestMean (0.00s)
+    stats_test.go:9: Mean([1 2 3 4]) = 0, want 2.5
+FAIL
+exit status 1
+FAIL	stats	0.00s

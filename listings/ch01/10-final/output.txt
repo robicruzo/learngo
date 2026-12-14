@@ -1,0 +1,6 @@
+$ gofmt -l .
+$ go vet
+$ go test -cover
+PASS
+coverage: 92.9% of statements
+ok  	stats	0.00s

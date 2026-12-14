@@ -1,0 +1,1 @@
+{"module": "stats", "commands": ["go test", "go test -v"]}

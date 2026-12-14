@@ -1,0 +1,30 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+
+      - name: Install mdBook (to check the embedded book is fresh)
+        run: |
+          curl -sSL https://github.com/rust-lang/mdBook/releases/download/v0.5.3/mdbook-v0.5.3-x86_64-unknown-linux-gnu.tar.gz \
+            | sudo tar -xz -C /usr/local/bin
+
+      - name: Install R and dplyr (for the R comparison snippets)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq r-base-core r-cran-dplyr
+
+      # Listings, exercises (fail as shipped, pass with solutions under -race),
+      # Python/R comparisons, include links, and book freshness.
+      - name: learngo verify
+        run: go run ./cmd/learngo verify

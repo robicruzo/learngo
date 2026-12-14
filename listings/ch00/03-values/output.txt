@@ -1,0 +1,5 @@
+$ go run .
+Ada 36 1.68
+"" 0 false
+36 is a int, 1.68 is a float64
+age 37, area 12.57

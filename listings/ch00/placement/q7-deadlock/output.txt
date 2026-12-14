@@ -1,0 +1,7 @@
+$ go run .
+fatal error: all goroutines are asleep - deadlock!
+
+goroutine 1 [chan send]:
+main.main()
+	/home/gopher/quiz/main.go:7 +0x…
+exit status 2

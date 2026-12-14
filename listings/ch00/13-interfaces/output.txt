@@ -1,0 +1,5 @@
+$ go run .
+16.14
+rect 3 x 4
+circle r = 1
+rect 1 x 1

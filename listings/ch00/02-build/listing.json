@@ -1,0 +1,1 @@
+{"module": "hello", "commands": ["go build", "./hello"]}

@@ -1,0 +1,13 @@
+$ go test -v
+=== RUN   TestMean
+=== RUN   TestMean/four_values
+=== RUN   TestMean/single_value
+=== RUN   TestMean/negatives
+--- PASS: TestMean (0.00s)
+    --- PASS: TestMean/four_values (0.00s)
+    --- PASS: TestMean/single_value (0.00s)
+    --- PASS: TestMean/negatives (0.00s)
+=== RUN   TestMeanEmpty
+--- PASS: TestMeanEmpty (0.00s)
+PASS
+ok  	stats	0.00s

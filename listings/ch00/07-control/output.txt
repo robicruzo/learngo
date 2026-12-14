@@ -1,0 +1,8 @@
+$ go run .
+0 1 2 
+0 1 4 
+collatz steps: 111
+remainder 6
+sat weekend
+tue weekday
+hot

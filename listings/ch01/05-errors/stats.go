@@ -1,0 +1,19 @@
+// Package stats computes simple summary statistics.
+package stats
+
+import "errors"
+
+// ErrEmpty is returned when a statistic is requested for no data.
+var ErrEmpty = errors.New("stats: no data")
+
+// Mean returns the arithmetic mean of xs, or ErrEmpty if xs is empty.
+func Mean(xs []float64) (float64, error) {
+	if len(xs) == 0 {
+		return 0, ErrEmpty
+	}
+	sum := 0.0
+	for _, x := range xs {
+		sum += x
+	}
+	return sum / float64(len(xs)), nil
+}

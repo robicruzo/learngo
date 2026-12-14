@@ -1,0 +1,23 @@
+$ go run -race .
+==================
+WARNING: DATA RACE
+Read at 0x… by goroutine N:
+  main.main.func1()
+      /home/gopher/quiz/main.go:12 +0x…
+
+Previous write at 0x… by goroutine N:
+  main.main.func1()
+      /home/gopher/quiz/main.go:12 +0x…
+
+Goroutine N (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x…
+
+Goroutine N (finished) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x…
+==================
+(… more reports like this one …)
+false
+Found 2 data race(s)
+exit status 66

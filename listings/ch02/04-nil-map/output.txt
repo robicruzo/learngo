@@ -1,0 +1,11 @@
+$ go run . coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+panic: assignment to entry in nil map
+
+goroutine 1 [running]:
+main.main()
+	/home/gopher/tally/main.go:79 +0x…
+exit status 2

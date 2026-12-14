@@ -1,0 +1,4 @@
+$ go test
+# stats [stats.test]
+./stats_test.go:6:9: undefined: Mean
+FAIL	stats [build failed]

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Go's mental model: two ideas</title>
+  <rect x="0" y="0" width="760" height="330" rx="12" fill="#fbfaf7" stroke="#d8d4cc"/>
+  <text x="380" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2328">The two ideas everything in Go follows from</text>
+
+  <rect x="24" y="56" width="344" height="196" rx="10" fill="#eef4fb" stroke="#4a78b0" stroke-width="1.5"/>
+  <text x="196" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#24497a">① Plain data, explicit flow,</text>
+  <text x="196" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#24497a">small interfaces</text>
+  <g font-size="13.5" fill="#1f2328">
+    <text x="44" y="134">• structs + functions + methods, no classes</text>
+    <text x="44" y="158">• compose (embed) instead of inherit</text>
+    <text x="44" y="182">• interfaces are small, satisfied implicitly,</text>
+    <text x="56" y="200">  declared by the code that USES them</text>
+    <text x="44" y="224">• errors are values you return and check</text>
+    <text x="44" y="242">• zero values are ready to use</text>
+  </g>
+
+  <rect x="392" y="56" width="344" height="196" rx="10" fill="#e9f6ec" stroke="#3c8d5a" stroke-width="1.5"/>
+  <text x="564" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#245c3a">② Sequential processes that</text>
+  <text x="564" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#245c3a">communicate</text>
+  <g font-size="13.5" fill="#1f2328">
+    <text x="412" y="134">• goroutines are cheap: start thousands</text>
+    <text x="412" y="158">• a channel hands over data AND ownership</text>
+    <text x="412" y="182">• every goroutine has an owner and an end</text>
+    <text x="412" y="206">• context carries cancellation down the</text>
+    <text x="424" y="224">  call tree</text>
+    <text x="412" y="242">• prove it: -race, synctest, leak profile</text>
+  </g>
+
+  <rect x="24" y="268" width="712" height="44" rx="10" fill="#f6f1e7" stroke="#b08a3e" stroke-width="1.5"/>
+  <text x="380" y="295" text-anchor="middle" font-size="14" fill="#5b4413"><tspan font-weight="700">Tools are part of the language culture: </tspan><tspan font-family="Menlo, Consolas, monospace">gofmt · go vet · go test · go doc</tspan></text>
+</svg>

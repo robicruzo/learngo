@@ -1,0 +1,5 @@
+$ python3 compare.py
+and=2 bat=1 cat=1 dog=1 lazy=1 quick=1 the=3 7
+3 ['and', 'bat', 'cat', 'dog', 'the']
+4 ['lazy']
+5 ['quick']

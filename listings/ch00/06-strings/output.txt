@@ -1,0 +1,8 @@
+$ go run .
+14 9
+104 h 195
+0:h 1:é 3:世 
+HÉLLO, 世界 true
+[a b c] [lots of space]
+x-y-z
+[0][1][2]

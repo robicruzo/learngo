@@ -1,0 +1,24 @@
+$ go run . coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+     store  sales   revenue
+    Uptown    161   3784.50
+    Harbor    155   3589.55
+  Downtown    159   3553.40
+   Airport    158   3419.20
+     TOTAL    633  14346.65
+$ go run . -by product -top 3 coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+     product  sales  revenue
+   cold brew     99  2731.50
+  cappuccino     94  2676.00
+       latte     83  2125.20
+       TOTAL    276  7532.70
+$ go run . -by flavour coffee.csv
+tally: cannot group by "flavour" (want store, product or date)
+exit status 1

@@ -1,0 +1,9 @@
+$ go run .
+tally: usage: tally FILE.csv
+exit status 1
+$ go run . nope.csv
+tally: open nope.csv: no such file or directory
+exit status 1
+$ go run . coffee.csv
+tally: record on line 390: wrong number of fields
+exit status 1

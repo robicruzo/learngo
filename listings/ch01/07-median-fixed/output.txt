@@ -1,0 +1,3 @@
+$ go test
+PASS
+ok  	stats	0.00s

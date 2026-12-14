@@ -1,0 +1,9 @@
+$ go run . coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+Airport      3419.20
+Downtown     3553.40
+Harbor       3589.55
+Uptown       3784.50

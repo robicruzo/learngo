@@ -1,0 +1,5 @@
+$ go run . coffee.csv
+5 fields: ["date" "store" "product" "qty" "unit_price"]
+5 fields: ["2026-01-01" "Downtown" "latte" "11" "4.20"]
+5 fields: ["2026-01-01" "Downtown" "latte" "11" "4.20"]
+rows: 637

@@ -1,0 +1,4 @@
+$ go run .
+# tour
+./main.go:5:2: "os" imported and not used
+./main.go:9:2: declared and not used: name

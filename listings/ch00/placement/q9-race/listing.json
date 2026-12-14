@@ -1,0 +1,1 @@
+{"module": "quiz", "commands": ["! go run -race ."], "contains": ["WARNING: DATA RACE", "main.go:12", "exit status 66"]}

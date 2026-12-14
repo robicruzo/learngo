@@ -1,0 +1,8 @@
+$ go test
+PASS
+ok  	stats	0.00s
+$ go test -v
+=== RUN   TestMean
+--- PASS: TestMean (0.00s)
+PASS
+ok  	stats	0.00s

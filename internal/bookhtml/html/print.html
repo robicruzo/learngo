@@ -1,0 +1,3160 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Thinking in Go</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="From LeetCode-medium to competent Go practitioner: idioms, concurrency, and real projects.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-0392ca55.css">
+        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/learngo-b8f23591.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-15362d09.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-07bc1337.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Thinking in Go</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="thinking-in-go"><a class="header" href="#thinking-in-go">Thinking in Go</a></h1>
+<p><em>From “I can solve LeetCode mediums in Python” to “I can build, test and ship
+concurrent Go programs, and I know why they look the way they do.”</em></p>
+<p>This book has two halves that work together:</p>
+<ul>
+<li><strong>The book you are reading.</strong> Every chapter is driven by a concrete problem.
+New features arrive because the problem needs them. Every code listing is a
+real program that is compiled and run by a checker before the book is built,
+and the output you see under it is what it actually printed.</li>
+<li><strong>The exercises</strong> in the <code>exercises/</code> folder: small broken Go packages that
+you fix until their tests pass. The <code>learngo</code> tool runs them, gives hints,
+and tracks your progress on a skill map.</li>
+</ul>
+<pre><code class="language-text">$ learngo book        # this book, offline, in your browser
+$ learngo             # start (or continue) the exercises
+</code></pre>
+<p>The book targets <strong>Go 1.27</strong>. It uses only the standard library, apart from one
+vendored package later on, so nothing in it needs the network.</p>
+<p>Start with <a href="#before-you-begin">Before You Begin</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="before-you-begin"><a class="header" href="#before-you-begin">Before You Begin</a></h1>
+<h2 id="who-this-book-is-for"><a class="header" href="#who-this-book-is-for">Who this book is for</a></h2>
+<p>You already program. Python is home; you can read a Python function and say
+how it does what it does. You know R and the tidyverse well enough to think
+in pipes, verbs and data frames. You can solve a LeetCode medium on a good day.</p>
+<p>What you do not have yet is the <em>Go way of thinking</em>. Most Go material either
+teaches you what a variable is or assumes you have written Go servers for
+years. This book is the space in between. It moves fast over what you
+already know, and slows down exactly where your Python and R instincts will
+lead you astray.</p>
+<h2 id="what-competent-means-here"><a class="header" href="#what-competent-means-here">What “competent” means here</a></h2>
+<p>The whole book is designed backward from this list. By the end you will be
+able to:</p>
+<ol>
+<li><strong>Solve LeetCode-medium problems in idiomatic Go</strong>, about as fast as you
+do in Python: slices and maps, strings versus runes, <code>slices</code>, <code>maps</code>,
+<code>container/heap</code>, BFS/DFS, and small generic helpers.</li>
+<li><strong>Design with types</strong>: structs, value versus pointer receivers, small
+interfaces, embedding, and errors that wrap their causes and can be
+inspected.</li>
+<li><strong>Write correct concurrent code</strong>: worker pools, pipelines, <code>select</code>,
+<code>context</code>, <code>errgroup</code>, mutexes. You will be able to say <em>why</em> it cannot leak or
+race, and prove it with the race detector, <code>testing/synctest</code> and the
+goroutine-leak profile.</li>
+<li><strong>Build and test an HTTP JSON service</strong>: routing, middleware, structured
+logging, graceful shutdown, <code>httptest</code>.</li>
+<li><strong>Test like a Go programmer</strong>: table-driven tests, subtests, examples,
+fuzzing, benchmarks, coverage.</li>
+<li><strong>Organise and maintain a module</strong>: layout, dependencies, vendoring,
+<code>go doc</code>, and reading the standard library’s source with confidence.</li>
+<li><strong>Debug and tune</strong>: read panics and goroutine dumps, profile with
+<code>pprof</code>, read escape analysis, use the execution tracer.</li>
+</ol>
+<p>Each item is a row on the <strong>skill map</strong> that <code>learngo progress</code> draws for you:</p>
+<pre><code class="language-text">Exercises  [██░░░░░░░░]  4/20  (20%)
+
+Skill map (0 unaware · 1 heard of it · 2 follow along · 3 with help · 4 independent · 5 can teach)
+──────────────────────────────────────────────────────────────────────────────
+Core syntax &amp; control flow               [████░░░░░░]  2/5    4/7  
+Slices &amp; arrays                          [░░░░░░░░░░]  0/5    0/5  
+…
+</code></pre>
+<p>Levels are <em>earned</em>. Finishing a skill’s exercises takes you to 3 (“can do it
+with help”). Level 4 (“independently”) also needs one of its <em>checkpoint</em>
+exercises, which are spaced-review problems you write from scratch. Level 5
+(“can teach it”) is something no test can measure, so Appendix E gives you
+a self-assessment for it.</p>
+<h2 id="the-mental-model"><a class="header" href="#the-mental-model">The mental model</a></h2>
+<p>Go is a small language, and nearly every design decision follows from two
+ideas. Learn them, and Go’s “weird” choices start to look inevitable.</p>
+<figure>
+<img class="diagram" src="img/mental-model.svg" alt="Two boxes. One: plain data, explicit flow, small interfaces. Two: sequential processes that communicate. Underneath: tools are part of the culture.">
+<figcaption>Figure 0-1: The two ideas behind Go's design.</figcaption>
+</figure>
+<p><strong>① Plain data, explicit control flow, small interfaces.</strong> A Go program is
+made of structs, functions and methods. There are no classes and no
+inheritance; you build bigger things by putting smaller things inside them.
+An interface is a short list of methods, and any type that has those methods
+satisfies it without saying so. Errors are ordinary return values, so every
+place a program can fail is visible in its source. And every type has a
+useful <em>zero value</em>, so “empty” rarely needs special handling.</p>
+<p><strong>② Sequential processes that communicate.</strong> A goroutine is a function
+running independently. Goroutines are cheap enough to start thousands of
+them. Instead of many threads poking at shared variables, Go encourages
+goroutines that hand data to each other over channels. As the Go proverb puts
+it, <em>don’t communicate by sharing memory; share memory by communicating.</em> The
+discipline that makes this work: every goroutine has an owner, and a known
+way to end.</p>
+<p>These ideas are not taught in one chapter. They are built up deliberately,
+chapter by chapter, and you will see boxes like this one wherever the model
+explains a design choice:</p>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p><strong>The model.</strong> In Go, a function that can fail says so in its signature:
+<code>func Atoi(s string) (int, error)</code>. Nothing can be thrown past you.</p>
+</blockquote>
+<p>And boxes like this one when we deliberately <em>fight</em> the model to see what
+breaks:</p>
+<blockquote class="blockquote-tag blockquote-tag-warning">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
+<p><strong>Fighting the model.</strong> Using <code>panic</code> and <code>recover</code> as if they were
+<code>raise</code> and <code>except</code>. It works in a toy program and becomes a maintenance
+nightmare in a real one. Chapter 7 shows why.</p>
+</blockquote>
+<h2 id="where-go-shines-and-where-it-does-not"><a class="header" href="#where-go-shines-and-where-it-does-not">Where Go shines, and where it does not</a></h2>
+<p>Go was built at Google for large teams writing networked services. It shines
+at:</p>
+<ul>
+<li><strong>Network services and APIs</strong>: the standard library has a production
+HTTP server.</li>
+<li><strong>Command-line tools and infrastructure</strong>: Docker, Kubernetes, Terraform,
+Hugo and the GitHub CLI are all written in Go.</li>
+<li><strong>Concurrent data processing</strong>: fan work out across cores without
+callbacks or <code>async</code>/<code>await</code>.</li>
+<li><strong>Deployment</strong>: <code>go build</code> gives you one static binary. No interpreter, no
+virtualenv, no <code>requirements.txt</code> on the server.</li>
+</ul>
+<p>People choose it over Python for speed, real parallelism and painless
+deployment. They choose it over Rust for simplicity and compile speed, and
+over Java for lightness.</p>
+<p>It is a poor fit for notebooks and exploratory data science, which is your
+home turf. You will not replace dplyr with Go, and this book will not pretend
+otherwise. You will, however, find that a Go program chewing through a
+million rows across eight cores is a very satisfying thing to have written.</p>
+<h2 id="how-the-book-works"><a class="header" href="#how-the-book-works">How the book works</a></h2>
+<p>The structure borrows from books that teach well:</p>
+<ul>
+<li><strong>Small, complete projects come early and recur.</strong> Chapter 2 is a real
+command-line tool. Project chapters sit between the concept chapters and
+grow, ending in two capstones.</li>
+<li><strong>Errors are teaching moments.</strong> We will often write the wrong program on
+purpose, run it, and read the compiler error or panic together, slowly.
+Go’s error messages are short and precise; learning to read them is a skill.</li>
+<li><strong>Tests come first.</strong> From Chapter 1 on, much of the code grows by making a
+failing test pass.</li>
+<li><strong>Idioms, and the reasons for them.</strong> It is not enough to know that Go
+has no exceptions; you should be able to say why, and what that buys you.</li>
+<li><strong>Listings double as reference.</strong> Each one is short, runnable and
+annotated, so you can come back to it later as a quick reference.</li>
+</ul>
+<h3 id="reading-a-listing"><a class="header" href="#reading-a-listing">Reading a listing</a></h3>
+<p>Every program in this book lives in the repository’s <code>listings/</code> folder and
+is checked by <code>learngo verify</code>. A listing looks like this:</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("Hello, Gopher!")
+}
+</code></pre>
+<p><span class="caption">Listing 0-0: The shape of every listing</span></p>
+<p>And its output looks like this, with the command you type after <code>$</code>:</p>
+<pre><code class="language-text">$ go run .
+Hello, Gopher!
+</code></pre>
+<p>Listings that are <em>supposed</em> to fail, such as a compile error we want to read
+or a panic we want to understand, are checked too: the checker makes sure
+they still fail with exactly the message the book prints.</p>
+<h3 id="comparisons-with-python-and-r"><a class="header" href="#comparisons-with-python-and-r">Comparisons with Python and R</a></h3>
+<p>Where it helps, you will see the same idea in a language you know. These
+snippets are run by the checker too, when Python or R is installed.</p>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>Python instinct.</strong> Boxes like this flag places where a habit from Python
+or R will mislead you in Go.</p>
+</blockquote>
+<h2 id="how-to-use-the-exercises"><a class="header" href="#how-to-use-the-exercises">How to use the exercises</a></h2>
+<p>Install the companion tool once, from the repository root:</p>
+<pre><code class="language-text">$ go install ./cmd/learngo
+</code></pre>
+<p>Then:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>learngo</code></td><td>Watch mode: shows the current exercise and re-runs its tests every time you save.</td></tr>
+<tr><td><code>learngo hint</code></td><td>A hint for the current exercise.</td></tr>
+<tr><td><code>learngo list</code></td><td>Every exercise and whether it is done.</td></tr>
+<tr><td><code>learngo progress</code></td><td>Your skill map.</td></tr>
+<tr><td><code>learngo book</code></td><td>This book, served offline.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Each chapter ends by telling you which exercises go with it. The rhythm that
+works best: read a section, type the listings yourself (do not copy and
+paste; your fingers learn things too), then do the exercises before moving
+on. <a href="#the-learngo-tool">The learngo Tool</a> has the details.</p>
+<h2 id="versions"><a class="header" href="#versions">Versions</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th></th></tr>
+</thead>
+<tbody>
+<tr><td>Go</td><td>1.27 (<code>go 1.27.0</code> in every <code>go.mod</code>), tested with 1.27.4 and later</td></tr>
+<tr><td>Book tooling</td><td>mdBook 0.5 (only needed to <em>rebuild</em> the book)</td></tr>
+<tr><td>Dependencies</td><td>the standard library; <code>golang.org/x/sync</code> is vendored in Part III</td></tr>
+</tbody>
+</table>
+</div>
+<p>If <code>go version</code> prints something older than <code>go1.27</code>, upgrade first.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0-quick-tour"><a class="header" href="#0-quick-tour">0. Quick Tour</a></h1>
+<p>This chapter is a fast tour of the language. You already know what loops,
+functions and dictionaries are, so instead of explaining concepts it shows
+you Go’s <em>version</em> of each one and points out where it differs from Python
+and R. Expect to read it in an evening and come back to it as a reference.</p>
+<p>By the end of the chapter you will have:</p>
+<ul>
+<li>created, run and built a Go program, and know what <code>go run</code> and
+<code>go build</code> actually do;</li>
+<li>met Go’s types, its single loop keyword, multiple return values and
+errors-as-values;</li>
+<li>used slices, maps, structs, methods and an interface;</li>
+<li>started a few goroutines, the feature that most of Part III builds on;</li>
+<li>a list of the Python and R instincts most likely to trip you up;</li>
+<li>taken a short placement check that tells you which later chapters you
+can skim.</li>
+</ul>
+<p>Every program here is a complete listing you can type and run. Create a
+scratch folder for this chapter and work in it:</p>
+<pre><code class="language-text">$ mkdir -p ~/go-tour &amp;&amp; cd ~/go-tour
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-tip">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>If you use VS Code, install the official <strong>Go</strong> extension. It installs
+<code>gopls</code>, the Go language server, which gives you completion,
+go-to-definition and inline errors. GoLand, Zed, Neovim and Helix all
+speak to <code>gopls</code> as well. Make sure your editor runs <code>gofmt</code> on save;
+nobody formats Go code by hand.</p>
+</blockquote>
+<p>The exercises for this chapter are <code>hello</code> through <code>points</code>, in the order the sections introduce them. Run <code>learngo</code>
+from the repository root whenever you reach the end of a section.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="01-running-go-code"><a class="header" href="#01-running-go-code">0.1 Running Go Code</a></h1>
+<p>Every Go program lives in a <strong>module</strong>: a folder with a <code>go.mod</code> file that
+names the module and the Go version it needs. Make one, then write the
+program:</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("Hello, Gopher!")
+}
+</code></pre>
+<p><span class="caption">Listing 0-1: Hello, Gopher</span></p>
+<pre><code class="language-text">$ go mod init hello
+go: creating new go.mod: module hello
+go: to add module requirements and sums:
+	go mod tidy
+$ go run .
+Hello, Gopher!
+</code></pre>
+<p>There is already a lot of Go here:</p>
+<ul>
+<li><code>package main</code> says this folder builds an <strong>executable</strong>. Any other
+package name builds a library that other code imports.</li>
+<li><code>import "fmt"</code> brings in the standard library’s formatting package. Every
+name you use from it is qualified: <code>fmt.Println</code>, never a bare <code>Println</code>.</li>
+<li><code>func main()</code> is where the program starts. It takes no arguments and
+returns nothing; command-line arguments live in <code>os.Args</code>, and you set an
+exit code with <code>os.Exit</code>.</li>
+<li>No semicolons and no <code>if __name__ == "__main__"</code>. The opening brace <em>must</em>
+sit on the same line as <code>func main()</code>; that is a rule of the grammar, not
+a style choice.</li>
+</ul>
+<p>The <code>go mod init</code> message suggests <code>go mod tidy</code>. You will need that once
+your module has dependencies. Right now it has none.</p>
+<h2 id="go-run-versus-go-build"><a class="header" href="#go-run-versus-go-build">go run versus go build</a></h2>
+<p><code>go run .</code> compiles the package in the current folder and runs it. It feels
+like running a script because compilation is fast and cached. <code>go build</code>
+does the compiling part and leaves you a binary:</p>
+<pre><code class="language-text">$ go build
+$ ./hello
+Hello, Gopher!
+</code></pre>
+<p><span class="caption">Listing 0-2: Building a binary</span></p>
+<figure>
+<img class="diagram" src="img/go-build.svg" alt="go build turns a module into one native executable that runs anywhere without Go installed; go run builds into a temporary directory, runs, and discards the binary.">
+<figcaption>Figure 0-2: What go build and go run do.</figcaption>
+</figure>
+<p><code>./hello</code> is a native executable with the Go runtime linked in. Copy it to
+another machine with the same operating system and CPU architecture and it
+runs: no Go, no interpreter, no virtual environment. Cross-compiling is one
+environment variable away (<code>GOOS=linux GOARCH=amd64 go build</code>). This is a
+big part of why infrastructure tools are written in Go.</p>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>Python instinct.</strong> There is no REPL, and no notebook. The Go workflow is
+edit → save → <code>go run .</code> (or <code>go test</code>), in a loop that takes well under a
+second. Chapter 1 makes that loop the centre of how you work.</p>
+</blockquote>
+<h2 id="the-tools-you-will-use-every-day"><a class="header" href="#the-tools-you-will-use-every-day">The tools you will use every day</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>go run .</code></td><td>compile and run the package in this folder</td></tr>
+<tr><td><code>go build</code></td><td>compile; leave a binary named after the module</td></tr>
+<tr><td><code>go test</code></td><td>run the tests in this folder (Chapter 1)</td></tr>
+<tr><td><code>gofmt -w .</code></td><td>format every file; there is exactly one Go style</td></tr>
+<tr><td><code>go vet</code></td><td>find suspicious code the compiler allows</td></tr>
+<tr><td><code>go doc fmt.Println</code></td><td>documentation for anything, offline</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>go doc</code> deserves a special mention because it works offline and is fast.
+<code>go doc strings</code> lists the <code>strings</code> package; <code>go doc strings.Fields</code> shows
+one function. Use it constantly.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="02-values-types-and-strings"><a class="header" href="#02-values-types-and-strings">0.2 Values, Types and Strings</a></h1>
+<p>Go is statically typed: every variable has one type, fixed at compile time.
+Most of the time you do not write the type down, because <code>:=</code> infers it.</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+// Constants are computed at compile time. Untyped constants like Pi
+// take on whatever numeric type the context needs.
+const Pi = 3.14159
+
+func main() {
+	// := declares and initialises; the type is inferred.
+	name := "Ada"
+	age := 36
+	height := 1.68
+
+	// var declares without initialising. Every type has a zero value:
+	// 0, 0.0, "", false, nil. There is no "undefined" or None.
+	var count int
+	var label string
+	var ok bool
+
+	fmt.Println(name, age, height)
+	fmt.Printf("%q %d %t\n", label, count, ok)
+
+	// %v prints any value, %T prints its type.
+	fmt.Printf("%v is a %T, %v is a %T\n", age, age, height, height)
+
+	// Variables can be reassigned with =, but never change type.
+	age = age + 1
+	area := Pi * 2 * 2 // the untyped constant becomes a float64 here
+	fmt.Printf("age %d, area %.2f\n", age, area)
+}
+</code></pre>
+<p><span class="caption">Listing 0-3: Variables, constants and zero values</span></p>
+<pre><code class="language-text">$ go run .
+Ada 36 1.68
+"" 0 false
+36 is a int, 1.68 is a float64
+age 37, area 12.57
+</code></pre>
+<p>The core types you will use constantly:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Go</th><th>Python / R</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>int</code></td><td><code>int</code> / integer</td><td>64 bits on every machine you will use; <strong>overflows silently</strong></td></tr>
+<tr><td><code>float64</code></td><td><code>float</code> / double</td><td>the default float; <code>float32</code> exists for memory-tight code</td></tr>
+<tr><td><code>string</code></td><td><code>str</code> / character</td><td>immutable bytes, usually UTF-8; see below</td></tr>
+<tr><td><code>bool</code></td><td><code>bool</code> / logical</td><td><code>true</code>, <code>false</code>; no truthiness, so <code>if n</code> does not compile</td></tr>
+<tr><td><code>byte</code>, <code>rune</code></td><td>—</td><td>aliases for <code>uint8</code> and <code>int32</code>: a byte, and a Unicode code point</td></tr>
+</tbody>
+</table>
+</div>
+<p>Two ideas from the mental model show up already:</p>
+<ul>
+<li><strong>Zero values.</strong> A declared variable is never “undefined”. <code>var count int</code>
+is <code>0</code>, a string is <code>""</code>, a bool is <code>false</code>. In Python you would write
+<code>count = 0</code>; in Go, the zero value <em>is</em> the sensible starting point, and
+well-designed types make their zero value useful too.</li>
+<li><strong>Explicitness.</strong> Go has no truthiness, no implicit conversions, and
+unused variables are compile errors. All of these make you say what you
+mean.</li>
+</ul>
+<h2 id="go-will-not-convert-numbers-for-you"><a class="header" href="#go-will-not-convert-numbers-for-you">Go will not convert numbers for you</a></h2>
+<p>Here is a program a Python programmer writes without thinking:</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+	total := 10 // int
+	count := 4  // int
+	price := 2.5
+
+	average := total / count
+	cost := count * price
+	fmt.Println(average, cost)
+}
+</code></pre>
+<p><span class="caption">Listing 0-4: Mixing int and float64. This does not compile.</span></p>
+<pre><code class="language-text">$ go run .
+# mismatch
+./main.go:11:10: invalid operation: count * price (mismatched types int and float64)
+</code></pre>
+<p>Read the error slowly, because they are all shaped like this:
+<code>./main.go:11:10</code> is the file, line and column; then comes what is wrong
+(<code>invalid operation</code>), where (<code>count * price</code>), and why (<code>mismatched types int and float64</code>).</p>
+<p>Notice what the compiler did <em>not</em> complain about: line 10, <code>total / count</code>.
+Both are <code>int</code>, so that is integer division, and <code>average</code> is <code>2</code>, not
+<code>2.5</code>. Python 3 changed <code>/</code> to always return a float precisely because this
+trips people up. In Go, the types decide.</p>
+<p>The fix is an explicit conversion, written <code>T(x)</code>:</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+	total := 10
+	count := 4
+	price := 2.5
+
+	// int / int is integer division, exactly like Python's //.
+	fmt.Println(total / count) // 2
+
+	// Convert explicitly to get a float result. T(x) converts x to type T.
+	average := float64(total) / float64(count)
+	cost := float64(count) * price
+	fmt.Println(average, cost)
+
+	// Converting the other way truncates toward zero.
+	f := 2.99
+	fmt.Println(int(f), int(-f))
+}
+</code></pre>
+<p><span class="caption">Listing 0-5: Explicit conversions</span></p>
+<pre><code class="language-text">$ go run .
+2
+2.5 10
+2 -2
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>Constants are exact.</strong> An early draft of this listing wrote
+<code>int(2.99)</code> directly, and the compiler refused: <code>cannot convert 2.99 (untyped float constant) to type int</code>. Constants in Go are exact values
+computed at compile time, and the compiler will not silently drop the
+fraction from one. A <em>variable</em> holding 2.99 can be converted, and that
+truncates toward zero.</p>
+</blockquote>
+<h2 id="strings-are-bytes"><a class="header" href="#strings-are-bytes">Strings are bytes</a></h2>
+<p>A Go <code>string</code> is an immutable sequence of <strong>bytes</strong>, conventionally UTF-8.
+This is the single biggest difference from Python’s <code>str</code> (a sequence of code
+points) and R’s character vectors.</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"strings"
+	"unicode/utf8"
+)
+
+func main() {
+	s := "héllo, 世界"
+
+	// len counts BYTES. Go strings are UTF-8 encoded byte sequences.
+	fmt.Println(len(s), utf8.RuneCountInString(s))
+
+	// Indexing gives a byte (uint8), not a character.
+	fmt.Println(s[0], string(s[0]), s[1])
+
+	// range over a string decodes runes (Unicode code points)
+	// and gives you each one's byte offset.
+	for i, r := range "hé世" {
+		fmt.Printf("%d:%c ", i, r)
+	}
+	fmt.Println()
+
+	// The strings package holds what Python keeps as str methods.
+	fmt.Println(strings.ToUpper(s), strings.Contains(s, "llo"))
+	fmt.Println(strings.Split("a,b,c", ","), strings.Fields("  lots   of space "))
+	fmt.Println(strings.Join([]string{"x", "y", "z"}, "-"))
+
+	// Strings are immutable. Build big strings with a strings.Builder.
+	var b strings.Builder
+	for i := range 3 {
+		fmt.Fprintf(&amp;b, "[%d]", i)
+	}
+	fmt.Println(b.String())
+}
+</code></pre>
+<p><span class="caption">Listing 0-6: Strings, bytes and runes</span></p>
+<pre><code class="language-text">$ go run .
+14 9
+104 h 195
+0:h 1:é 3:世 
+HÉLLO, 世界 true
+[a b c] [lots of space]
+x-y-z
+[0][1][2]
+</code></pre>
+<p>What to take away:</p>
+<ul>
+<li><code>len(s)</code> is a byte count. <code>"héllo, 世界"</code> has 9 characters but 14 bytes,
+because <code>é</code> takes 2 bytes and each Chinese character takes 3.</li>
+<li><code>s[i]</code> is a byte, and <code>s[1]</code> is half of the <code>é</code>. Index strings by byte
+only when you know the text is ASCII.</li>
+<li><code>for i, r := range s</code> decodes UTF-8 for you: <code>r</code> is a <code>rune</code>, and <code>i</code>
+jumps by the width of each character (0, 1, 3 in the listing).</li>
+<li><code>[]rune(s)</code> converts to code points when you need random access by
+character. The <code>reverse</code> exercise needs exactly this.</li>
+<li>Python’s string methods live in the <code>strings</code> package as functions:
+<code>strings.ToUpper(s)</code>, not <code>s.upper()</code>.</li>
+</ul>
+<p>Chapter 4 goes deeper, including when to use <code>[]byte</code> instead of <code>string</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="03-control-flow"><a class="header" href="#03-control-flow">0.3 Control Flow</a></h1>
+<p>Go has one loop keyword, <code>for</code>, and it covers every loop you need. <code>if</code> and
+<code>switch</code> have a few small tricks that make code tighter than the Python
+equivalent.</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+	// for is Go's only loop. Classic three-part form:
+	for i := 0; i &lt; 3; i++ {
+		fmt.Print(i, " ")
+	}
+	fmt.Println()
+
+	// range over an integer: i = 0, 1, 2 (like Python's range(3)).
+	for i := range 3 {
+		fmt.Print(i*i, " ")
+	}
+	fmt.Println()
+
+	// A condition alone makes a while loop.
+	n := 27
+	steps := 0
+	for n != 1 {
+		if n%2 == 0 {
+			n /= 2
+		} else {
+			n = 3*n + 1
+		}
+		steps++
+	}
+	fmt.Println("collatz steps:", steps)
+
+	// if can run a short statement first; x lives only inside the if/else.
+	if x := steps % 7; x == 0 {
+		fmt.Println("divisible by 7")
+	} else {
+		fmt.Println("remainder", x)
+	}
+
+	// switch: no fallthrough, no break needed, cases can be lists.
+	for _, day := range []string{"sat", "tue"} {
+		switch day {
+		case "sat", "sun":
+			fmt.Println(day, "weekend")
+		default:
+			fmt.Println(day, "weekday")
+		}
+	}
+
+	// A switch with no tag is a tidy if/else-if chain.
+	temp := 31
+	switch {
+	case temp &gt; 30:
+		fmt.Println("hot")
+	case temp &gt; 15:
+		fmt.Println("mild")
+	default:
+		fmt.Println("cold")
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 0-7: for, if and switch</span></p>
+<pre><code class="language-text">$ go run .
+0 1 2 
+0 1 4 
+collatz steps: 111
+remainder 6
+sat weekend
+tue weekday
+hot
+</code></pre>
+<p>Points worth slowing down for:</p>
+<ul>
+<li><strong><code>for range 3</code></strong> ranges over an integer, like Python’s <code>range(3)</code>. The
+three-part <code>for i := 0; i &lt; n; i++</code> loop still exists and is common in
+algorithm code where you need to control the index.</li>
+<li><strong><code>for cond { }</code></strong> is a while loop, and <code>for { }</code> loops forever (leave it
+with <code>break</code> or <code>return</code>).</li>
+<li><strong><code>if x := f(); x &gt; 0 {</code></strong> runs a short statement before the condition.
+The variable exists only inside the <code>if</code>/<code>else</code>. You will see this most
+with errors: <code>if err := save(); err != nil { ... }</code>.</li>
+<li><strong><code>switch</code> cases do not fall through.</strong> No <code>break</code> needed. A case can list
+several values. A tagless <code>switch</code> is the idiomatic way to write a long
+<code>if</code>/<code>else if</code> chain.</li>
+<li><strong>No parentheses</strong> around conditions, and the braces are always required,
+even for one-line bodies.</li>
+</ul>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>Python instinct.</strong> There is no <code>while</code>, no <code>do</code>, no list
+comprehension, and no ternary <code>a if c else b</code>. You write the loop or the
+<code>if</code>. That is a deliberate trade: Go code is longer than Python but
+reads the same way no matter who wrote it.</p>
+</blockquote>
+<p>Exercises: <code>collatz</code> and <code>grades</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="04-functions-and-errors"><a class="header" href="#04-functions-and-errors">0.4 Functions and Errors</a></h1>
+<h2 id="functions"><a class="header" href="#functions">Functions</a></h2>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+// Parameters of the same type can share it. The result type comes last.
+func add(a, b int) int {
+	return a + b
+}
+
+// Functions can return several values. This is how Go returns
+// "a result and something about it" without tuples or exceptions.
+func divmod(a, b int) (int, int) {
+	return a / b, a % b
+}
+
+// Variadic: nums is a []int inside the function.
+func sum(nums ...int) int {
+	total := 0
+	for _, n := range nums {
+		total += n
+	}
+	return total
+}
+
+// Functions are values. This one takes a function and returns a new one.
+func twice(f func(string) string) func(string) string {
+	return func(s string) string { return f(f(s)) }
+}
+
+func main() {
+	fmt.Println(add(2, 3))
+
+	q, r := divmod(17, 5)
+	fmt.Println(q, r)
+
+	_, onlyR := divmod(9, 4) // _ discards a value you do not need
+	fmt.Println(onlyR)
+
+	fmt.Println(sum(), sum(1, 2, 3))
+	xs := []int{4, 5, 6}
+	fmt.Println(sum(xs...)) // spread a slice into variadic arguments
+
+	shout := func(s string) string { return strings.ToUpper(s) + "!" }
+	fmt.Println(twice(shout)("go"))
+
+	// A closure captures variables, not copies of them.
+	counter := 0
+	inc := func() { counter++ }
+	inc()
+	inc()
+	fmt.Println("counter:", counter)
+}
+</code></pre>
+<p><span class="caption">Listing 0-8: Functions, multiple results and closures</span></p>
+<pre><code class="language-text">$ go run .
+5
+3 2
+1
+0 6
+15
+GO!!
+counter: 2
+</code></pre>
+<ul>
+<li>Types come <em>after</em> names: <code>a, b int</code>. Read <code>func add(a, b int) int</code> as
+“add takes a and b, both ints, and returns an int”.</li>
+<li><strong>Multiple results</strong> replace tuples. <code>q, r := divmod(17, 5)</code>. The blank
+identifier <code>_</code> discards a result you do not need, and Go <em>makes</em> you
+discard explicitly. You cannot ignore a result by accident.</li>
+<li><strong>No default arguments, no keyword arguments, no overloading.</strong> When a
+function grows many optional settings, Go code uses an options struct
+(Chapter 5).</li>
+<li><strong>Functions are values</strong>, and closures capture variables by reference:
+<code>inc</code> updates the <code>counter</code> that lives in <code>main</code>.</li>
+</ul>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>Python instinct.</strong> <code>divmod(-7, 2)</code> in Python is <code>(-4, 1)</code>. In Go,
+<code>-7 / 2</code> is <code>-3</code> and <code>-7 % 2</code> is <code>-1</code>: integer division truncates toward
+zero. The <code>divmod</code> exercise has you write Python’s behaviour in Go.</p>
+</blockquote>
+<h2 id="errors-are-values"><a class="header" href="#errors-are-values">Errors are values</a></h2>
+<p>This is the first big piece of the mental model. A Go function that can
+fail returns an <code>error</code> as its <strong>last</strong> result, and the caller checks it
+right away:</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"errors"
+	"fmt"
+	"strconv"
+)
+
+// A function that can fail returns an error as its last result.
+// nil means "no error".
+func parsePercent(s string) (int, error) {
+	n, err := strconv.Atoi(s)
+	if err != nil {
+		// Add context and wrap the cause with %w.
+		return 0, fmt.Errorf("parse percent %q: %w", s, err)
+	}
+	if n &lt; 0 || n &gt; 100 {
+		return 0, fmt.Errorf("percent %d out of range 0..100", n)
+	}
+	return n, nil
+}
+
+func main() {
+	for _, in := range []string{"42", "abc", "250"} {
+		p, err := parsePercent(in)
+		if err != nil {
+			fmt.Println("error:", err)
+			continue
+		}
+		fmt.Println("ok:", p)
+	}
+
+	// Wrapped errors can still be inspected.
+	_, err := parsePercent("x")
+	fmt.Println(errors.Is(err, strconv.ErrSyntax))
+}
+</code></pre>
+<p><span class="caption">Listing 0-9: Returning, wrapping and checking errors</span></p>
+<pre><code class="language-text">$ go run .
+ok: 42
+error: parse percent "abc": strconv.Atoi: parsing "abc": invalid syntax
+error: percent 250 out of range 0..100
+true
+</code></pre>
+<p>The pattern <code>if err != nil { return ..., err }</code> will appear hundreds of
+times in your Go life. Some people find it verbose at first. Here is what
+it buys you:</p>
+<ul>
+<li><strong>Every failure point is visible.</strong> Read any Go function top to bottom and
+you can see every place it can fail and what happens when it does. No
+exception can come flying out of a call three levels down.</li>
+<li><strong>Errors carry context as they travel up.</strong> <code>fmt.Errorf("parse percent %q: %w", s, err)</code> adds what <em>this</em> function was doing and wraps the
+original with <code>%w</code>. The final message reads like a sentence:
+<code>parse percent "abc": strconv.Atoi: parsing "abc": invalid syntax</code>.</li>
+<li><strong>Callers can still inspect the cause.</strong> <code>errors.Is(err, strconv.ErrSyntax)</code> looks through the wrapping.</li>
+</ul>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p><strong>The model.</strong> An <code>error</code> is just a value of an interface type with one
+method, <code>Error() string</code>. There is nothing magic about it. You can store
+it, compare it, wrap it, return it, put it in a slice. Chapter 7 builds
+custom error types on top of this.</p>
+</blockquote>
+<p>Go does have <code>panic</code>, but it is for bugs: an index out of range, a nil map
+write, “this cannot happen”. It is not for “the file was missing”. You will
+see panics in Chapter 2, and learn to read them.</p>
+<p>Exercises: <code>divmod</code> and <code>parseage</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="05-slices-and-maps"><a class="header" href="#05-slices-and-maps">0.5 Slices and Maps</a></h1>
+<p>Go has two workhorse collections: the <strong>slice</strong> (your <code>list</code>, your R
+vector) and the <strong>map</strong> (your <code>dict</code>, your named list).</p>
+<h2 id="slices"><a class="header" href="#slices">Slices</a></h2>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"slices"
+)
+
+func main() {
+	// A slice is a growable view of an array: Go's list.
+	nums := []int{5, 2, 8}
+	nums = append(nums, 1, 9) // append returns the new slice: keep it!
+	fmt.Println(nums, len(nums))
+
+	// Slicing is half-open, like Python: [low:high). No negative indices.
+	fmt.Println(nums[1:3], nums[:2], nums[3:])
+	fmt.Println(nums[len(nums)-1]) // the last element, Go style
+
+	// The slices package has the everyday algorithms.
+	sorted := slices.Sorted(slices.Values(nums)) // sorted copy
+	fmt.Println(sorted, slices.Contains(nums, 8), slices.Index(nums, 8))
+	fmt.Println(slices.Max(nums), slices.Min(nums))
+
+	// range gives index and value. Use _ for the one you do not need.
+	for i, n := range nums {
+		if n &gt; 4 {
+			fmt.Printf("nums[%d]=%d ", i, n)
+		}
+	}
+	fmt.Println()
+
+	// A slice of slices: a grid.
+	grid := [][]rune{[]rune("#.#"), []rune("..#")}
+	grid[1][0] = '@'
+	for _, row := range grid {
+		fmt.Println(string(row))
+	}
+
+	// The zero value of a slice is nil, and nil slices are fine to append to.
+	var evens []int
+	for _, n := range nums {
+		if n%2 == 0 {
+			evens = append(evens, n)
+		}
+	}
+	fmt.Println(evens, evens == nil)
+}
+</code></pre>
+<p><span class="caption">Listing 0-10: Slices</span></p>
+<pre><code class="language-text">$ go run .
+[5 2 8 1 9] 5
+[2 8] [5 2] [1 9]
+9
+[1 2 5 8 9] true 2
+9 1
+nums[0]=5 nums[2]=8 nums[4]=9 
+#.#
+@.#
+[2 8] false
+</code></pre>
+<ul>
+<li><code>[]int{5, 2, 8}</code> is a slice literal. All elements share one type.</li>
+<li><strong><code>append</code> returns the slice.</strong> Always write <code>s = append(s, x)</code>. Under the
+hood, a slice is a small view onto an array; when the array is full,
+<code>append</code> allocates a bigger one and returns a view of <em>that</em>. If you
+forget to keep the result, the compiler stops you, which is what the
+<code>appending</code> exercise is about.</li>
+<li>Slicing <code>s[1:3]</code> is half-open, like Python, and indices start at 0, unlike
+R. There are no negative indices: the last element is <code>s[len(s)-1]</code>.</li>
+<li>A slice expression does <strong>not</strong> copy. <code>t := s[1:3]</code> shares memory with
+<code>s</code>. Chapter 1 hits a bug caused by this, and Chapter 3 explains it fully.</li>
+<li>The <code>slices</code> package (<code>slices.Sort</code>, <code>slices.Contains</code>, <code>slices.Max</code>,
+<code>slices.Index</code>, …) holds the everyday algorithms.</li>
+<li>A <code>nil</code> slice is a perfectly good empty slice: <code>len</code> is 0, <code>range</code> does
+nothing, and <code>append</code> works.</li>
+</ul>
+<h2 id="maps"><a class="header" href="#maps">Maps</a></h2>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"maps"
+	"slices"
+	"strings"
+)
+
+func main() {
+	// map[K]V is Go's dict. Keys must be comparable (==).
+	ages := map[string]int{"ada": 36, "alan": 41}
+	ages["grace"] = 85
+	delete(ages, "alan")
+
+	// A missing key gives the zero value, never a KeyError.
+	fmt.Println(ages["ada"], ages["nobody"])
+
+	// "comma ok" tells you whether the key was really there.
+	if age, ok := ages["grace"]; ok {
+		fmt.Println("grace is", age)
+	}
+
+	// Counting is idiomatic because missing keys start at 0.
+	counts := map[string]int{}
+	for _, w := range strings.Fields("the quick cat and the lazy dog and the bat") {
+		counts[w]++
+	}
+
+	// Iteration order is RANDOM, on purpose. Sort keys for stable output.
+	for _, w := range slices.Sorted(maps.Keys(counts)) {
+		fmt.Printf("%s=%d ", w, counts[w])
+	}
+	fmt.Println(len(counts))
+
+	// A map of slices: grouping.
+	byLen := map[int][]string{}
+	for w := range counts {
+		byLen[len(w)] = append(byLen[len(w)], w)
+	}
+	for _, n := range slices.Sorted(maps.Keys(byLen)) {
+		group := byLen[n]
+		slices.Sort(group)
+		fmt.Println(n, group)
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 0-11: Maps, counting and grouping</span></p>
+<pre><code class="language-text">$ go run .
+36 0
+grace is 85
+and=2 bat=1 cat=1 dog=1 lazy=1 quick=1 the=3 7
+3 [and bat cat dog the]
+4 [lazy]
+5 [quick]
+</code></pre>
+<p>Here is the same thing in Python and in dplyr, for comparison:</p>
+<p><span class="filename">File: compare.py</span></p>
+<pre><code class="language-python">from collections import Counter, defaultdict
+
+counts = Counter("the quick cat and the lazy dog and the bat".split())
+print(" ".join(f"{w}={n}" for w, n in sorted(counts.items())), len(counts))
+
+by_len = defaultdict(list)
+for w in counts:
+    by_len[len(w)].append(w)
+for n in sorted(by_len):
+    print(n, sorted(by_len[n]))
+</code></pre>
+<pre><code class="language-text">$ python3 compare.py
+and=2 bat=1 cat=1 dog=1 lazy=1 quick=1 the=3 7
+3 ['and', 'bat', 'cat', 'dog', 'the']
+4 ['lazy']
+5 ['quick']
+</code></pre>
+<p><span class="filename">File: compare.R</span></p>
+<pre><code class="language-r">suppressPackageStartupMessages(library(dplyr))
+
+words &lt;- tibble(w = strsplit("the quick cat and the lazy dog and the bat", " ")[[1]])
+words |&gt;
+  count(w) |&gt;
+  mutate(len = nchar(w)) |&gt;
+  arrange(len, w) |&gt;
+  print()
+</code></pre>
+<pre><code class="language-text">$ Rscript compare.R
+# A tibble: 7 × 3
+  w         n   len
+  &lt;chr&gt; &lt;int&gt; &lt;int&gt;
+1 and       2     3
+2 bat       1     3
+3 cat       1     3
+4 dog       1     3
+5 the       3     3
+6 lazy      1     4
+7 quick     1     5
+</code></pre>
+<p>Three Go map facts that differ from Python:</p>
+<ol>
+<li><strong>A missing key returns the zero value.</strong> <code>counts[w]++</code> works on a new
+word because <code>counts[w]</code> starts at 0, so there is no <code>defaultdict</code> and no
+<code>KeyError</code>. Use the <em>comma ok</em> form, <code>v, ok := m[k]</code>, when you need to
+know whether the key was really there.</li>
+<li><strong>Iteration order is random</strong>, on purpose, and changes from run to run.
+Python dicts keep insertion order and R keeps names in order; Go does
+neither. When order matters, sort the keys:
+<code>slices.Sorted(maps.Keys(m))</code>.</li>
+<li><strong>A <code>nil</code> map can be read but not written.</strong> <code>var m map[string]int</code>
+declares a nil map, and <code>m["x"] = 1</code> panics. Create maps with
+<code>make(map[string]int)</code> or a literal <code>map[string]int{}</code>.</li>
+</ol>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>R instinct.</strong> The tidyverse version is one pipeline of verbs. In Go you
+write the loop. Loops are fast here (compiled code, no interpreter), so
+“vectorise everything” is not a Go virtue. Clear loops are.</p>
+</blockquote>
+<p>Exercises: <code>appending</code>, <code>wordcount</code> and <code>sortedkeys</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="06-structs-methods-and-interfaces"><a class="header" href="#06-structs-methods-and-interfaces">0.6 Structs, Methods and Interfaces</a></h1>
+<h2 id="structs-and-methods"><a class="header" href="#structs-and-methods">Structs and methods</a></h2>
+<p>Go has no classes. It has <strong>structs</strong> (named collections of fields) and
+<strong>methods</strong> (functions attached to a type).</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"math"
+)
+
+// A struct groups fields. Capitalised names are exported (public).
+type Point struct {
+	X, Y float64
+}
+
+// A method is a function with a receiver. Value receiver: p is a copy.
+func (p Point) Dist(q Point) float64 {
+	return math.Hypot(q.X-p.X, q.Y-p.Y)
+}
+
+// Pointer receiver: the method can modify the caller's Point.
+func (p *Point) Move(dx, dy float64) {
+	p.X += dx
+	p.Y += dy
+}
+
+// String makes Point satisfy fmt.Stringer, so fmt prints it nicely.
+func (p Point) String() string {
+	return fmt.Sprintf("(%g, %g)", p.X, p.Y)
+}
+
+func main() {
+	a := Point{X: 1, Y: 2}
+	var b Point // zero value: (0, 0)
+	fmt.Println(a, b, a.Dist(b))
+
+	a.Move(2, 2) // Go passes &amp;a for you because Move wants a *Point
+	fmt.Println(a)
+
+	// Structs are values: assignment copies.
+	c := a
+	c.X = 100
+	fmt.Println(a, c)
+
+	// A pointer shares. &amp; takes an address, * follows it.
+	p := &amp;a
+	p.X = 7 // shorthand for (*p).X = 7
+	fmt.Println(a)
+
+	// Anonymous structs are handy for one-off tables of data.
+	cities := []struct {
+		Name string
+		Pop  int
+	}{{"Oslo", 709_000}, {"Lima", 10_150_000}}
+	for _, c := range cities {
+		fmt.Printf("%-5s %10d\n", c.Name, c.Pop)
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 0-12: Structs, methods and pointers</span></p>
+<pre><code class="language-text">$ go run .
+(1, 2) (0, 0) 2.23606797749979
+(3, 4)
+(3, 4) (100, 4)
+(7, 4)
+Oslo      709000
+Lima    10150000
+</code></pre>
+<ul>
+<li><strong>Capitalisation is visibility.</strong> <code>Point</code>, <code>X</code> and <code>Dist</code> are exported
+(usable from other packages); a lowercase name is private to its package.
+There is no <code>public</code> keyword and no <code>_private</code> convention.</li>
+<li><strong>Structs are values.</strong> <code>c := a</code> copies every field. This is very
+different from Python, where assignment shares the object.</li>
+<li><strong>Pointers share.</strong> <code>&amp;a</code> is the address of <code>a</code>, and <code>p := &amp;a</code> lets you
+change <code>a</code> through <code>p</code>. There is no pointer arithmetic, so pointers in Go
+are about <em>sharing</em> and <em>mutation</em>, not memory tricks.</li>
+<li><strong>Value or pointer receiver?</strong> <code>Dist</code> reads the point, so it takes a copy
+(<code>p Point</code>). <code>Move</code> changes it, so it takes a pointer (<code>p *Point</code>). Go
+inserts the <code>&amp;</code> for you when you call <code>a.Move(...)</code>. The <code>points</code>
+exercise is about what happens when you get this wrong.</li>
+</ul>
+<h2 id="interfaces"><a class="header" href="#interfaces">Interfaces</a></h2>
+<p>An interface is a list of method signatures. Any type with those methods
+<strong>automatically</strong> satisfies it: there is no <code>implements</code> declaration.</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"math"
+)
+
+// An interface lists behaviour. Any type with these methods satisfies it
+// automatically: there is no "implements" keyword.
+type Shape interface {
+	Area() float64
+}
+
+type Rect struct{ W, H float64 }
+type Circle struct{ R float64 }
+
+func (r Rect) Area() float64   { return r.W * r.H }
+func (c Circle) Area() float64 { return math.Pi * c.R * c.R }
+
+// totalArea works with anything that has an Area method.
+func totalArea(shapes ...Shape) float64 {
+	total := 0.0
+	for _, s := range shapes {
+		total += s.Area()
+	}
+	return total
+}
+
+func main() {
+	shapes := []Shape{Rect{3, 4}, Circle{1}, Rect{1, 1}}
+	fmt.Printf("%.2f\n", totalArea(shapes...))
+
+	// A type switch asks which concrete type is inside an interface value.
+	for _, s := range shapes {
+		switch v := s.(type) {
+		case Rect:
+			fmt.Println("rect", v.W, "x", v.H)
+		case Circle:
+			fmt.Println("circle r =", v.R)
+		}
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 0-13: An interface, satisfied implicitly</span></p>
+<pre><code class="language-text">$ go run .
+16.14
+rect 3 x 4
+circle r = 1
+rect 1 x 1
+</code></pre>
+<p><code>Rect</code> and <code>Circle</code> never mention <code>Shape</code>. They have an <code>Area() float64</code>
+method, so they are shapes. You met one interface already: <code>Point</code> has a
+<code>String() string</code> method, which makes it a <code>fmt.Stringer</code>, and that is why
+<code>fmt.Println(a)</code> printed <code>(1, 2)</code>.</p>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p><strong>The model.</strong> Because satisfaction is implicit, interfaces in Go are
+usually <strong>small</strong> (often one method) and <strong>defined by the code that uses
+them</strong>, not by the code that implements them. <code>io.Reader</code> has one
+method, and hundreds of types satisfy it without knowing it exists.
+Chapter 6 is all about this.</p>
+</blockquote>
+<p>Exercise: <code>points</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="07-a-taste-of-concurrency"><a class="header" href="#07-a-taste-of-concurrency">0.7 A Taste of Concurrency</a></h1>
+<p>Part III is about concurrency, but you should see it now, because it is the
+second half of the mental model and the reason many people pick Go.</p>
+<p>A <strong>goroutine</strong> is a function running independently of the code that
+started it. Starting one costs a few kilobytes of memory, so a program can
+easily run thousands. The Go runtime schedules goroutines across all your
+CPU cores.</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"sync"
+	"time"
+)
+
+// slowSquare pretends to be slow work, like a network call.
+func slowSquare(n int) int {
+	time.Sleep(100 * time.Millisecond)
+	return n * n
+}
+
+func main() {
+	start := time.Now()
+	results := make([]int, 5)
+
+	// wg.Go starts f in a new goroutine and tracks it;
+	// wg.Wait blocks until every tracked goroutine has returned.
+	var wg sync.WaitGroup
+	for i := range 5 {
+		wg.Go(func() {
+			results[i] = slowSquare(i) // each goroutine writes its own slot
+		})
+	}
+	wg.Wait()
+
+	fmt.Println(results)
+	// Five 100ms jobs, but they ran at the same time.
+	fmt.Println("took under 300ms:", time.Since(start) &lt; 300*time.Millisecond)
+}
+</code></pre>
+<p><span class="caption">Listing 0-14: Five slow jobs at once</span></p>
+<pre><code class="language-text">$ go run .
+[0 1 4 9 16]
+took under 300ms: true
+</code></pre>
+<p>Five jobs of 100 ms each finished in about 100 ms, not 500. A few things
+to notice:</p>
+<ul>
+<li><code>wg.Go(f)</code> (new in Go 1.25) starts <code>f</code> in a goroutine and registers it
+with the <code>WaitGroup</code>; <code>wg.Wait()</code> blocks until all of them return.</li>
+<li>Each goroutine writes to <strong>its own</strong> element of <code>results</code>. That is what
+makes this program correct. If they all appended to one shared slice at
+once, you would have a <em>data race</em>, and Chapter 10 shows you exactly
+what that looks like and how <code>go run -race</code> catches it.</li>
+<li>The loop variable <code>i</code> is a fresh variable on each iteration (since Go
+1.22), so each closure sees its own <code>i</code>.</li>
+</ul>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>Python instinct.</strong> This is not <code>asyncio</code>. There is no <code>async</code>, no
+<code>await</code>, and no split between “async” and normal functions: any function
+can be run as a goroutine, and blocking calls (sleeping, reading a file,
+waiting on the network) simply block that one goroutine while others
+keep running. And unlike Python threads, goroutines run in parallel on
+every core. There is no global interpreter lock.</p>
+</blockquote>
+<p>That is all for now. The second half of the model, <em>communicating</em> between
+goroutines over channels and making sure every goroutine ends, waits for
+Part III.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="08-instincts-that-will-mislead-you"><a class="header" href="#08-instincts-that-will-mislead-you">0.8 Instincts That Will Mislead You</a></h1>
+<p>You have good instincts from Python and R. Most of them transfer. These do
+not, and each one costs beginners real debugging time. Skim the table now
+and come back to it when something surprises you.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Your instinct</th><th>What Go actually does</th><th>Where you meet it</th></tr>
+</thead>
+<tbody>
+<tr><td>Unused variables and imports are harmless</td><td><strong>Compile errors</strong> (Listing 0-15)</td><td>everywhere</td></tr>
+<tr><td><code>/</code> on numbers gives a float</td><td><code>int / int</code> is integer division; <code>-7 / 2</code> is <code>-3</code> (truncates toward zero)</td><td>0.2, <code>divmod</code></td></tr>
+<tr><td>Mixed arithmetic just works</td><td>No implicit conversions: <code>int * float64</code> does not compile</td><td>0.2, <code>conversions</code></td></tr>
+<tr><td><code>len(s)</code> counts characters</td><td>It counts <strong>bytes</strong> in the UTF-8 encoding</td><td>0.2, <code>reverse</code>, Ch. 4</td></tr>
+<tr><td><code>list.append(x)</code> modifies the list</td><td><code>append</code> <strong>returns</strong> the slice; you must keep it</td><td>0.5, <code>appending</code></td></tr>
+<tr><td>Slicing makes a copy</td><td><code>s[a:b]</code> <strong>shares</strong> the underlying array</td><td>Ch. 1, Ch. 3</td></tr>
+<tr><td>Assignment shares objects</td><td>Structs and arrays are <strong>copied</strong> on assignment; maps and slices share their contents</td><td>0.6, Ch. 5</td></tr>
+<tr><td>Dicts remember insertion order</td><td>Map iteration order is <strong>random</strong></td><td>0.5, <code>sortedkeys</code></td></tr>
+<tr><td>A missing key raises <code>KeyError</code></td><td>A missing key gives the <strong>zero value</strong>; use <code>v, ok := m[k]</code></td><td>0.5</td></tr>
+<tr><td>An empty dict is ready to use</td><td>A <code>nil</code> map <strong>panics</strong> on write; <code>make</code> it first</td><td>0.5, Ch. 2</td></tr>
+<tr><td>Exceptions handle failures</td><td>Errors are <strong>returned values</strong>; <code>panic</code> is for bugs</td><td>0.4, Ch. 7</td></tr>
+<tr><td>Truthiness: <code>if items:</code></td><td>No truthiness; write <code>if len(items) &gt; 0</code></td><td>0.3</td></tr>
+<tr><td>Classes, inheritance, <code>self</code></td><td>Structs, methods, embedding; the receiver is named explicitly</td><td>0.6, Ch. 5–6</td></tr>
+<tr><td>Declare which interfaces you implement</td><td>Interfaces are satisfied <strong>implicitly</strong></td><td>0.6, Ch. 6</td></tr>
+<tr><td><code>async</code>/<code>await</code> for concurrency</td><td>Goroutines block normally; any function can run concurrently</td><td>0.7, Part III</td></tr>
+<tr><td>Vectorise instead of looping</td><td>Loops are compiled and fast; clear loops are idiomatic</td><td>throughout</td></tr>
+<tr><td><code>None</code> means “nothing here”</td><td>Use the zero value, or <code>(value, ok)</code>, or <code>(value, error)</code></td><td>throughout</td></tr>
+</tbody>
+</table>
+</div>
+<p>The first row deserves a listing of its own, because it surprises everyone:</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	name := "gopher"
+	greeting := "hello"
+	fmt.Println(greeting)
+}
+</code></pre>
+<p><span class="caption">Listing 0-15: An unused import and an unused variable</span></p>
+<pre><code class="language-text">$ go run .
+# tour
+./main.go:5:2: "os" imported and not used
+./main.go:9:2: declared and not used: name
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p><strong>The model.</strong> Why make this an error rather than a warning? Because on
+a large team, warnings are ignored, and an unused variable is very often
+a <em>bug</em>: you computed something and forgot to use it. The <code>shadowing</code>
+exercise is exactly that bug. Making it an error keeps every Go codebase
+free of dead imports and half-finished thoughts. While experimenting, you
+can silence it with <code>_ = name</code>.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="09-placement-check"><a class="header" href="#09-placement-check">0.9 Placement Check</a></h1>
+<p>Nine short programs. For each one, <strong>predict the output before you open
+the answer</strong>. Write your prediction down; “I sort of knew” does not count.
+Your results tell you which later chapters you can skim and which to read
+slowly.</p>
+<p>These are not questions about Chapter 0. Some cover material from much
+later in the book. Getting them wrong now is expected; the point is to find
+out where you stand.</p>
+<h2 id="1-appending-to-a-sub-slice"><a class="header" href="#1-appending-to-a-sub-slice">1. Appending to a sub-slice</a></h2>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+	a := []int{1, 2, 3}
+	b := a[:2]
+	b = append(b, 99)
+	fmt.Println(a)
+}
+</code></pre>
+<details><summary>Answer</summary>
+<pre><code class="language-text">$ go run .
+[1 2 99]
+</code></pre>
+<p><code>b</code> shares <code>a</code>’s backing array, and has room to grow (capacity 3), so
+<code>append</code> writes <code>99</code> into <code>a[2]</code>. <strong>Chapter 3.</strong></p>
+</details>
+<h2 id="2-bytes-and-characters"><a class="header" href="#2-bytes-and-characters">2. Bytes and characters</a></h2>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+	s := "naïve"
+	fmt.Println(len(s), s[2] == 'ï')
+}
+</code></pre>
+<details><summary>Answer</summary>
+<pre><code class="language-text">$ go run .
+6 false
+</code></pre>
+<p><code>ï</code> is two bytes in UTF-8, so the string is 6 bytes long, and <code>s[2]</code> is the
+first byte of <code>ï</code>, not the character. <strong>Chapter 4.</strong></p>
+</details>
+<h2 id="3-a-method-that-does-nothing"><a class="header" href="#3-a-method-that-does-nothing">3. A method that does nothing?</a></h2>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+type Counter struct{ n int }
+
+func (c Counter) Inc() { c.n++ }
+
+func main() {
+	var c Counter
+	c.Inc()
+	c.Inc()
+	fmt.Println(c.n)
+}
+</code></pre>
+<details><summary>Answer</summary>
+<pre><code class="language-text">$ go run .
+0
+</code></pre>
+<p><code>Inc</code> has a value receiver, so it increments a copy. <strong>Chapter 5.</strong></p>
+</details>
+<h2 id="4-is-the-error-nil"><a class="header" href="#4-is-the-error-nil">4. Is the error nil?</a></h2>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+type NotFound struct{}
+
+func (*NotFound) Error() string { return "not found" }
+
+func find() error {
+	var p *NotFound // nil pointer
+	return p
+}
+
+func main() {
+	fmt.Println(find() == nil)
+}
+</code></pre>
+<details><summary>Answer</summary>
+<pre><code class="language-text">$ go run .
+false
+</code></pre>
+<p>An interface value holds a <em>type</em> and a <em>value</em>. This one holds type
+<code>*NotFound</code> and a nil pointer, and an interface is only <code>nil</code> when both are
+empty. This is one of Go’s most famous gotchas. <strong>Chapters 6 and 7.</strong></p>
+</details>
+<h2 id="5-wrapped-errors"><a class="header" href="#5-wrapped-errors">5. Wrapped errors</a></h2>
+<pre><code class="language-go">package main
+
+import (
+	"errors"
+	"fmt"
+	"os"
+)
+
+func main() {
+	err := fmt.Errorf("load config: %w", os.ErrNotExist)
+	fmt.Println(errors.Is(err, os.ErrNotExist), err == os.ErrNotExist)
+}
+</code></pre>
+<details><summary>Answer</summary>
+<pre><code class="language-text">$ go run .
+true false
+</code></pre>
+<p><code>%w</code> wraps: <code>errors.Is</code> looks inside, while <code>==</code> compares the outer value
+only. <strong>Chapter 7.</strong></p>
+</details>
+<h2 id="6-a-generic-function"><a class="header" href="#6-a-generic-function">6. A generic function</a></h2>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func Sum[T int | float64](xs ...T) T {
+	var total T
+	for _, x := range xs {
+		total += x
+	}
+	return total
+}
+
+func main() {
+	fmt.Println(Sum(1, 2, 3), Sum(1.5, 2))
+}
+</code></pre>
+<details><summary>Answer</summary>
+<pre><code class="language-text">$ go run .
+6 3.5
+</code></pre>
+<p><code>T</code> is inferred separately for each call: <code>int</code>, then <code>float64</code> (because
+<code>1.5</code> forces it). <strong>Chapter 8.</strong></p>
+</details>
+<h2 id="7-sending-on-a-channel"><a class="header" href="#7-sending-on-a-channel">7. Sending on a channel</a></h2>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+	ch := make(chan int)
+	ch &lt;- 1
+	fmt.Println(&lt;-ch)
+}
+</code></pre>
+<details><summary>Answer</summary>
+<pre><code class="language-text">$ go run .
+fatal error: all goroutines are asleep - deadlock!
+
+goroutine 1 [chan send]:
+main.main()
+	/home/gopher/quiz/main.go:7 +0x…
+exit status 2
+</code></pre>
+<p>An unbuffered send waits for a receiver, and the only goroutine that could
+receive is the one that is stuck sending. The runtime notices that <em>every</em>
+goroutine is blocked and stops the program. <strong>Chapter 11.</strong></p>
+</details>
+<h2 id="8-draining-a-closed-channel"><a class="header" href="#8-draining-a-closed-channel">8. Draining a closed channel</a></h2>
+<pre><code class="language-go">package main
+
+import "fmt"
+
+func main() {
+	ch := make(chan int, 3)
+	ch &lt;- 1
+	ch &lt;- 2
+	close(ch)
+	for v := range ch {
+		fmt.Print(v, " ")
+	}
+	v, ok := &lt;-ch
+	fmt.Println(v, ok)
+}
+</code></pre>
+<details><summary>Answer</summary>
+<pre><code class="language-text">$ go run .
+1 2 0 false
+</code></pre>
+<p>Buffered values survive <code>close</code>; <code>range</code> drains them and stops. Receiving
+from a closed, empty channel never blocks: it returns the zero value and
+<code>ok == false</code>. <strong>Chapter 11.</strong></p>
+</details>
+<h2 id="9-is-this-program-correct"><a class="header" href="#9-is-this-program-correct">9. Is this program correct?</a></h2>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"sync"
+)
+
+func main() {
+	n := 0
+	var wg sync.WaitGroup
+	for range 1000 {
+		wg.Go(func() { n++ })
+	}
+	wg.Wait()
+	fmt.Println(n == 1000)
+}
+</code></pre>
+<details><summary>Answer</summary>
+<p>No. A thousand goroutines do <code>n++</code> on the same variable at the same time,
+which is a <strong>data race</strong>: the result might be 1000, or not, and it can
+change from run to run. The race detector proves it (one sample run, with
+the repeated reports cut):</p>
+<pre><code class="language-text">$ go run -race .
+==================
+WARNING: DATA RACE
+Read at 0x… by goroutine N:
+  main.main.func1()
+      /home/gopher/quiz/main.go:12 +0x…
+
+Previous write at 0x… by goroutine N:
+  main.main.func1()
+      /home/gopher/quiz/main.go:12 +0x…
+
+Goroutine N (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x…
+
+Goroutine N (finished) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x…
+==================
+(… more reports like this one …)
+false
+Found 2 data race(s)
+exit status 66
+</code></pre>
+<p><strong>Chapters 10 and 15.</strong></p>
+</details>
+<h2 id="what-your-score-means"><a class="header" href="#what-your-score-means">What your score means</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>You got right</th><th>Suggestion</th></tr>
+</thead>
+<tbody>
+<tr><td>1–3</td><td>Read Part II carefully, in order. This is the normal starting point.</td></tr>
+<tr><td>4–6</td><td>Skim Chapters 3 and 5; read Chapters 6–8 properly.</td></tr>
+<tr><td>7–9</td><td>Skim Part II’s concept chapters, but do their exercises and the Chapter 9 project. Your weak spots are probably in Part III.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Whatever your score, do Chapters 1 and 2 next. They set up the way of
+working, test first, that the rest of the book assumes.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="1-the-test-first-loop"><a class="header" href="#1-the-test-first-loop">1. The Test-First Loop</a></h1>
+<p>Go programmers test constantly, and the tooling makes it effortless: tests
+are ordinary Go code, <code>go test</code> needs no configuration, and the whole cycle
+of edit, save and test takes well under a second. This chapter builds a
+small statistics package <strong>test first</strong>. You write a test for behaviour
+that does not exist yet, watch it fail, make it pass, and tidy up. Along
+the way you will meet the shape of every Go test, table-driven tests, a real
+bug caught by a test, examples that double as documentation, and the
+<code>go vet</code> safety net.</p>
+<p>Start a new module. This one is a <strong>library</strong>, so the package is not
+<code>main</code>:</p>
+<pre><code class="language-text">$ mkdir stats &amp;&amp; cd stats
+$ go mod init stats
+</code></pre>
+<h2 id="red-a-test-for-code-that-does-not-exist"><a class="header" href="#red-a-test-for-code-that-does-not-exist">Red: a test for code that does not exist</a></h2>
+<p>We want <code>Mean</code>. Before writing it, write down what it should do, in a file
+whose name ends in <code>_test.go</code>:</p>
+<p><span class="filename">File: stats_test.go</span></p>
+<pre><code class="language-go">package stats
+
+import "testing"
+
+func TestMean(t *testing.T) {
+	got := Mean([]float64{1, 2, 3, 4})
+	want := 2.5
+	if got != want {
+		t.Errorf("Mean([1 2 3 4]) = %v, want %v", got, want)
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 1-1: The first test</span></p>
+<p>Every Go test has the same shape:</p>
+<ul>
+<li>It lives in a <code>_test.go</code> file, which <code>go build</code> ignores and <code>go test</code>
+compiles.</li>
+<li>It is a function named <code>TestXxx</code> that takes a <code>*testing.T</code>.</li>
+<li>It checks something and calls <code>t.Errorf</code> (or <code>t.Fatalf</code>) when the check
+fails. There is no <code>assert</code>. A test is plain Go: an <code>if</code> and a message.</li>
+</ul>
+<p>Run it:</p>
+<pre><code class="language-text">$ go test
+# stats [stats.test]
+./stats_test.go:6:9: undefined: Mean
+FAIL	stats [build failed]
+</code></pre>
+<p>The build failed, and that is the first useful piece of information: <code>Mean</code>
+does not exist. <code>[stats.test]</code> tells you the failure happened while
+building the <em>test</em> binary for package <code>stats</code>.</p>
+<h2 id="make-it-compile-then-watch-it-fail-properly"><a class="header" href="#make-it-compile-then-watch-it-fail-properly">Make it compile, then watch it fail properly</a></h2>
+<p>Add the smallest thing that compiles:</p>
+<p><span class="filename">File: stats.go</span></p>
+<pre><code class="language-go">// Package stats computes simple summary statistics.
+package stats
+
+// Mean returns the arithmetic mean of xs.
+func Mean(xs []float64) float64 {
+	return 0
+}
+</code></pre>
+<p><span class="caption">Listing 1-2: A stub that compiles</span></p>
+<pre><code class="language-text">$ go test
+--- FAIL: TestMean (0.00s)
+    stats_test.go:9: Mean([1 2 3 4]) = 0, want 2.5
+FAIL
+exit status 1
+FAIL	stats	0.00s
+</code></pre>
+<p>Now the test runs and fails <em>for the right reason</em>. Look at how much the
+message tells you: which test, which file and line, what was called, what
+came back and what was expected. The <code>got …, want …</code> phrasing is a strong Go
+convention. Write your failure messages so that someone reading only the
+message knows what went wrong.</p>
+<blockquote class="blockquote-tag blockquote-tag-tip">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>Why bother with the stub? Because a test you have never seen fail is a
+test you do not know works. If it passed against <code>return 0</code>, it would be
+checking nothing.</p>
+</blockquote>
+<h2 id="green"><a class="header" href="#green">Green</a></h2>
+<p><span class="filename">File: stats.go</span></p>
+<pre><code class="language-go">// Package stats computes simple summary statistics.
+package stats
+
+// Mean returns the arithmetic mean of xs.
+func Mean(xs []float64) float64 {
+	sum := 0.0
+	for _, x := range xs {
+		sum += x
+	}
+	return sum / float64(len(xs))
+}
+</code></pre>
+<p><span class="caption">Listing 1-3: Mean, for real</span></p>
+<pre><code class="language-text">$ go test
+PASS
+ok  	stats	0.00s
+$ go test -v
+=== RUN   TestMean
+--- PASS: TestMean (0.00s)
+PASS
+ok  	stats	0.00s
+</code></pre>
+<p><code>go test</code> is quiet when everything passes; <code>-v</code> lists each test. That is
+the whole loop:</p>
+<figure>
+<img class="diagram" src="img/red-green.svg" alt="A cycle of three boxes: red (write a failing test), green (simplest code that passes), refactor (tidy up while tests stay green), and back to red.">
+<figcaption>Figure 1-1: The test-first loop.</figcaption>
+</figure>
+<h2 id="table-driven-tests"><a class="header" href="#table-driven-tests">Table-driven tests</a></h2>
+<p>One example is not much of a test. The idiomatic way to check many cases is
+a <strong>table</strong>: a slice of anonymous structs, one per case, and a loop.</p>
+<p><span class="filename">File: stats_test.go</span></p>
+<pre><code class="language-go">package stats
+
+import "testing"
+
+func TestMean(t *testing.T) {
+	tests := []struct {
+		name string
+		xs   []float64
+		want float64
+	}{
+		{"four values", []float64{1, 2, 3, 4}, 2.5},
+		{"single value", []float64{7}, 7},
+		{"negatives", []float64{-2, 2, -4}, -4.0 / 3},
+		{"empty", nil, 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := Mean(tt.xs)
+			if got != tt.want {
+				t.Errorf("Mean(%v) = %v, want %v", tt.xs, got, tt.want)
+			}
+		})
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 1-4: A table-driven test with subtests</span></p>
+<p><code>t.Run(name, func(t *testing.T) {...})</code> makes each row a <strong>subtest</strong> with
+its own name, so a failure tells you exactly which row broke, and
+<code>go test -run 'TestMean/empty'</code> reruns just that one.</p>
+<pre><code class="language-text">$ go test
+--- FAIL: TestMean (0.00s)
+    --- FAIL: TestMean/empty (0.00s)
+        stats_test.go:20: Mean([]) = NaN, want 0
+FAIL
+exit status 1
+FAIL	stats	0.00s
+</code></pre>
+<p>The new row found a real question: what is the mean of nothing? Our code
+computes <code>0 / 0.0</code>, which is <code>NaN</code>. (Notice also that <code>NaN != NaN</code>, so even
+<code>want: math.NaN()</code> could never pass.) Python’s <code>statistics.mean([])</code> raises
+an exception, and R’s <code>mean(c())</code> returns <code>NaN</code> without a word. Go’s answer
+is to put the possibility of failure <strong>in the signature</strong>.</p>
+<h2 id="errors-in-the-api"><a class="header" href="#errors-in-the-api">Errors in the API</a></h2>
+<p><span class="filename">File: stats.go</span></p>
+<pre><code class="language-go">// Package stats computes simple summary statistics.
+package stats
+
+import "errors"
+
+// ErrEmpty is returned when a statistic is requested for no data.
+var ErrEmpty = errors.New("stats: no data")
+
+// Mean returns the arithmetic mean of xs, or ErrEmpty if xs is empty.
+func Mean(xs []float64) (float64, error) {
+	if len(xs) == 0 {
+		return 0, ErrEmpty
+	}
+	sum := 0.0
+	for _, x := range xs {
+		sum += x
+	}
+	return sum / float64(len(xs)), nil
+}
+</code></pre>
+<p><span class="caption">Listing 1-5: Mean reports empty input as an error</span></p>
+<p><code>ErrEmpty</code> is a <strong>sentinel error</strong>: a package-level value that callers can
+check for. The tests change to match:</p>
+<p><span class="filename">File: stats_test.go</span></p>
+<pre><code class="language-go">package stats
+
+import (
+	"errors"
+	"testing"
+)
+
+func TestMean(t *testing.T) {
+	tests := []struct {
+		name string
+		xs   []float64
+		want float64
+	}{
+		{"four values", []float64{1, 2, 3, 4}, 2.5},
+		{"single value", []float64{7}, 7},
+		{"negatives", []float64{-2, 2, -4}, -4.0 / 3},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := Mean(tt.xs)
+			if err != nil {
+				t.Fatalf("Mean(%v) returned error: %v", tt.xs, err)
+			}
+			if got != tt.want {
+				t.Errorf("Mean(%v) = %v, want %v", tt.xs, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestMeanEmpty(t *testing.T) {
+	_, err := Mean(nil)
+	if !errors.Is(err, ErrEmpty) {
+		t.Errorf("Mean(nil) error = %v, want ErrEmpty", err)
+	}
+}
+</code></pre>
+<pre><code class="language-text">$ go test -v
+=== RUN   TestMean
+=== RUN   TestMean/four_values
+=== RUN   TestMean/single_value
+=== RUN   TestMean/negatives
+--- PASS: TestMean (0.00s)
+    --- PASS: TestMean/four_values (0.00s)
+    --- PASS: TestMean/single_value (0.00s)
+    --- PASS: TestMean/negatives (0.00s)
+=== RUN   TestMeanEmpty
+--- PASS: TestMeanEmpty (0.00s)
+PASS
+ok  	stats	0.00s
+</code></pre>
+<p>Two details worth copying:</p>
+<ul>
+<li><strong><code>t.Fatalf</code> versus <code>t.Errorf</code>.</strong> <code>Errorf</code> records a failure and keeps
+going, which is right when later checks are still meaningful. <code>Fatalf</code>
+stops this test (or subtest) immediately, which is right when continuing
+makes no sense, like comparing <code>got</code> after the call returned an error.</li>
+<li><strong><code>errors.Is(err, ErrEmpty)</code></strong> rather than <code>err == ErrEmpty</code>. Today they
+are the same, but <code>errors.Is</code> keeps working if <code>Mean</code> later wraps the
+error with more context.</li>
+</ul>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p><strong>The model.</strong> The test did more than catch a bug: it forced a design
+decision into the open. “Errors are values” means failure is part of a
+function’s <em>type</em>. Every caller of <code>Mean</code> now sees, right in the
+signature, that it can fail.</p>
+</blockquote>
+<h2 id="a-real-bug-median-and-the-shared-slice"><a class="header" href="#a-real-bug-median-and-the-shared-slice">A real bug: Median and the shared slice</a></h2>
+<p>Now <code>Median</code>. The obvious implementation sorts the data and takes the
+middle:</p>
+<p><span class="filename">File: stats.go</span></p>
+<pre><code class="language-go">// Package stats computes simple summary statistics.
+package stats
+
+import (
+	"errors"
+	"slices"
+)
+
+// ErrEmpty is returned when a statistic is requested for no data.
+var ErrEmpty = errors.New("stats: no data")
+
+// Mean returns the arithmetic mean of xs, or ErrEmpty if xs is empty.
+func Mean(xs []float64) (float64, error) {
+	if len(xs) == 0 {
+		return 0, ErrEmpty
+	}
+	sum := 0.0
+	for _, x := range xs {
+		sum += x
+	}
+	return sum / float64(len(xs)), nil
+}
+
+// Median returns the middle value of xs, or the mean of the two middle
+// values when len(xs) is even.
+func Median(xs []float64) (float64, error) {
+	if len(xs) == 0 {
+		return 0, ErrEmpty
+	}
+	slices.Sort(xs)
+	mid := len(xs) / 2
+	if len(xs)%2 == 1 {
+		return xs[mid], nil
+	}
+	return (xs[mid-1] + xs[mid]) / 2, nil
+}
+</code></pre>
+<p><span class="caption">Listing 1-6: Median, first attempt</span></p>
+<p>The tests check the answers, and one more thing: that <code>Median</code> leaves its
+input alone.</p>
+<p><span class="filename">File: median_test.go</span></p>
+<pre><code class="language-go">package stats
+
+import (
+	"slices"
+	"testing"
+)
+
+func TestMedian(t *testing.T) {
+	tests := []struct {
+		xs   []float64
+		want float64
+	}{
+		{[]float64{3, 1, 2}, 2},
+		{[]float64{4, 1, 3, 2}, 2.5},
+		{[]float64{5}, 5},
+	}
+	for _, tt := range tests {
+		got, err := Median(tt.xs)
+		if err != nil || got != tt.want {
+			t.Errorf("Median(%v) = %v, %v; want %v, nil", tt.xs, got, err, tt.want)
+		}
+	}
+}
+
+func TestMedianLeavesInputAlone(t *testing.T) {
+	xs := []float64{3, 1, 2}
+	before := slices.Clone(xs)
+	Median(xs)
+	if !slices.Equal(xs, before) {
+		t.Errorf("Median modified its input: before %v, after %v", before, xs)
+	}
+}
+</code></pre>
+<pre><code class="language-text">$ go test
+--- FAIL: TestMedianLeavesInputAlone (0.00s)
+    median_test.go:30: Median modified its input: before [3 1 2], after [1 2 3]
+FAIL
+exit status 1
+FAIL	stats	0.00s
+</code></pre>
+<p>Every median was right, and the caller’s data was still scrambled. Passing
+a slice to a function copies the slice <em>header</em> (a pointer, a length and a
+capacity) but not the elements. Both headers point at the same array, so
+<code>slices.Sort</code> sorted the caller’s data in place.</p>
+<figure>
+<img class="diagram" src="img/slice-share.svg" alt="Left: the caller&#39;s slice header and Median&#39;s slice header both point at one array, which is sorted in place. Right: after slices.Clone, Median&#39;s header points at its own copy.">
+<figcaption>Figure 1-2: Why sorting the argument changed the caller's data.</figcaption>
+</figure>
+<p>The fix is one line: sort a copy.</p>
+<p><span class="filename">File: stats.go (Median only)</span></p>
+<pre><code class="language-go">// Median returns the middle value of xs, or the mean of the two middle
+// values when len(xs) is even. It does not modify xs.
+func Median(xs []float64) (float64, error) {
+	if len(xs) == 0 {
+		return 0, ErrEmpty
+	}
+	s := slices.Clone(xs) // sort a copy, not the caller's data
+	slices.Sort(s)
+	mid := len(s) / 2
+	if len(s)%2 == 1 {
+		return s[mid], nil
+	}
+	return (s[mid-1] + s[mid]) / 2, nil
+}
+
+</code></pre>
+<p><span class="caption">Listing 1-7: Median sorts a clone</span></p>
+<pre><code class="language-text">$ go test
+PASS
+ok  	stats	0.00s
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>Python instinct.</strong> Python’s <code>sorted(xs)</code> returns a new list and
+<code>xs.sort()</code> sorts in place, so the name tells you which is which.
+Go’s <code>slices.Sort(xs)</code> is the in-place one; <code>slices.Sorted(...)</code> returns
+a new slice. In R everything is copy-on-modify, so this bug cannot
+happen there, and that is exactly why it is easy to miss when you come
+from R.</p>
+</blockquote>
+<h2 id="examples-documentation-that-cannot-go-stale"><a class="header" href="#examples-documentation-that-cannot-go-stale">Examples: documentation that cannot go stale</a></h2>
+<p>An <strong>example</strong> is a function named <code>ExampleXxx</code> in a test file, ending with
+an <code>// Output:</code> comment. <code>go test</code> runs it and checks the output, and
+<code>go doc</code> and pkg.go.dev display it as documentation.</p>
+<p><span class="filename">File: example_test.go</span></p>
+<pre><code class="language-go">package stats_test
+
+import (
+	"fmt"
+
+	"stats"
+)
+
+func ExampleMedian() {
+	m, err := stats.Median([]float64{7, 1, 4, 10})
+	if err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+	fmt.Println(m)
+	// Output: 5.5
+}
+</code></pre>
+<p><span class="caption">Listing 1-8: An example for Median</span></p>
+<pre><code class="language-text">$ go test -run Example -v
+=== RUN   ExampleMedian
+--- PASS: ExampleMedian (0.00s)
+PASS
+ok  	stats	0.00s
+$ go doc
+package stats // import "stats"
+
+Package stats computes simple summary statistics.
+
+var ErrEmpty = errors.New("stats: no data")
+func Mean(xs []float64) (float64, error)
+func Median(xs []float64) (float64, error)
+$ go doc Median
+package stats // import "stats"
+
+func Median(xs []float64) (float64, error)
+    Median returns the middle value of xs, or the mean of the two middle values
+    when len(xs) is even. It does not modify xs.
+
+</code></pre>
+<p>Notice <code>package stats_test</code> and <code>import "stats"</code>. Test files may declare
+the package with a <code>_test</code> suffix, which makes them an <strong>external test
+package</strong>: they can only use the exported API, exactly like a real user.
+That is the right home for examples. Tests that need to poke at unexported
+details stay in <code>package stats</code>.</p>
+<p>The doc comments we have been writing also pay off: <code>go doc</code> prints them.
+The convention is a full sentence that starts with the name being
+documented (“Median returns …”).</p>
+<h2 id="the-tools-have-opinions-too"><a class="header" href="#the-tools-have-opinions-too">The tools have opinions too</a></h2>
+<p><code>go test</code> runs a subset of <code>go vet</code>, Go’s checker for code that compiles
+but is almost certainly wrong. Suppose a tired programmer writes <code>%d</code> for a
+float in a test message:</p>
+<pre><code class="language-text">$ go test
+# stats
+# [stats]
+./stats_test.go:25:26: (*testing.common).Errorf format %d has arg got of wrong type float64
+FAIL	stats [build failed]
+</code></pre>
+<p>The test never ran: vet found a <code>Printf</code>-style call whose format does not
+match its arguments, and failed the build. Run <code>go vet</code> yourself for the
+full set of checks.</p>
+<h2 id="the-whole-loop"><a class="header" href="#the-whole-loop">The whole loop</a></h2>
+<p>Here is the check that every Go project’s CI runs in some form, and that
+you should run before you call anything done:</p>
+<pre><code class="language-text">$ gofmt -l .
+$ go vet
+$ go test -cover
+PASS
+coverage: 92.9% of statements
+ok  	stats	0.00s
+</code></pre>
+<p><span class="caption">Listing 1-9: Format, vet, test with coverage</span></p>
+<p><code>gofmt -l .</code> lists files whose formatting is off (none). <code>go vet</code> is quiet
+because it is happy. <code>-cover</code> reports how much of the package the tests
+executed. The missing 7% is <code>Median</code>’s empty-input branch. Can you add the
+test that covers it?</p>
+<blockquote class="blockquote-tag blockquote-tag-warning">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
+<p><strong>Fighting the model.</strong> Coming from <code>pytest</code> or <code>testthat</code>, you may reach
+for an assertion library (<code>assert.Equal(t, want, got)</code>). They exist, and
+plenty of Go projects use them. But the Go FAQ explains why the standard
+library has none: assertion helpers tend to stop at the first failure and
+produce generic messages, while a plain <code>if</code> plus <code>t.Errorf</code> makes you
+write a message that says what went wrong <em>in this domain</em>. Learn the
+plain style first; it is what you will read in the standard library and
+most open-source Go.</p>
+</blockquote>
+<h2 id="summary"><a class="header" href="#summary">Summary</a></h2>
+<ul>
+<li>Tests live in <code>_test.go</code> files: <code>func TestXxx(t *testing.T)</code>, an <code>if</code>,
+and a <code>got/want</code> message. No assertion library is needed.</li>
+<li>See it fail first. A compile error, then a real failure, then green.</li>
+<li>Table-driven tests with <code>t.Run</code> subtests are the default shape.</li>
+<li>Put failure in the signature: return <code>(T, error)</code>, and check sentinel
+errors with <code>errors.Is</code>.</li>
+<li>Slices share their backing array with the caller. Clone before you
+mutate data you were handed.</li>
+<li>Examples are tests that also document. <code>go doc</code> reads your doc comments.</li>
+<li>The daily loop: <code>gofmt -l .</code>, <code>go vet</code>, <code>go test -cover</code>.</li>
+</ul>
+<p><strong>Exercises:</strong> <code>mean</code>, <code>percentile</code>, <code>examples</code>, and the checkpoint
+<code>tables</code>, where <em>your</em> test gets graded.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="2-project-tally-a-data-summariser"><a class="header" href="#2-project-tally-a-data-summariser">2. Project: tally, a Data Summariser</a></h1>
+<p>Time to build something real. <code>tally</code> is a command-line tool that reads a
+CSV of sales and prints a summary grouped by store, product or date. It is
+the Go equivalent of a <code>group_by() |&gt; summarise() |&gt; arrange()</code> pipeline,
+packaged as a program you could hand to someone who has never heard of R.</p>
+<p>Here is where we are going:</p>
+<pre><code class="language-text">$ go run . coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+     store  sales   revenue
+    Uptown    161   3784.50
+    Harbor    155   3589.55
+  Downtown    159   3553.40
+   Airport    158   3419.20
+     TOTAL    633  14346.65
+</code></pre>
+<p>The data is a month of (invented) sales from four coffee shops. It comes
+with the book, in <code>datasets/coffee.csv</code>, and like most real data it has a
+few broken rows. Handling them well is half the project.</p>
+<p>Along the way you will use files, <code>defer</code>, the <code>encoding/csv</code> reader,
+<code>io.EOF</code>, <code>strconv</code>, structs, maps, sorting with a comparison function,
+command-line flags and <code>text/tabwriter</code>. You will also read a runtime panic
+and two compile errors, the most common ones in beginner Go code.</p>
+<figure>
+<img class="diagram" src="img/tally-flow.svg" alt="coffee.csv flows into csv.Reader, then parseSale; good rows become a slice of Sale, bad rows go to stderr as messages; sales are summarised in a map, sorted, and printed with tabwriter.">
+<figcaption>Figure 2-1: How data flows through tally.</figcaption>
+</figure>
+<p>Set up the project:</p>
+<pre><code class="language-text">$ mkdir tally &amp;&amp; cd tally
+$ go mod init tally
+$ cp /path/to/learngo/datasets/coffee.csv .
+</code></pre>
+<h2 id="step-1-read-the-file"><a class="header" href="#step-1-read-the-file">Step 1: read the file</a></h2>
+<p>The quickest possible version: open the file, read every record, count
+them.</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"encoding/csv"
+	"fmt"
+	"log"
+	"os"
+)
+
+func main() {
+	log.SetFlags(0) // no timestamps: this is a CLI, not a server
+	log.SetPrefix("tally: ")
+
+	if len(os.Args) != 2 {
+		log.Fatal("usage: tally FILE.csv")
+	}
+	f, err := os.Open(os.Args[1])
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f.Close()
+
+	records, err := csv.NewReader(f).ReadAll()
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("rows:", len(records)-1) // minus the header
+}
+</code></pre>
+<p><span class="caption">Listing 2-1: Reading the whole CSV at once</span></p>
+<p>New pieces:</p>
+<ul>
+<li><strong><code>os.Args</code></strong> holds the command line: <code>os.Args[0]</code> is the program and the
+rest are arguments. (We will switch to the <code>flag</code> package soon.)</li>
+<li><strong><code>os.Open</code></strong> returns <code>(*os.File, error)</code>, the error pattern from
+Chapter 0.</li>
+<li><strong><code>defer f.Close()</code></strong> schedules <code>f.Close()</code> to run when <code>main</code> returns,
+however it returns. Put the <code>defer</code> right after the successful open, so
+the cleanup sits next to the thing it cleans up. It does the job of
+Python’s <code>with</code> block.</li>
+<li><strong><code>log.Fatal</code></strong> prints a message and exits with status 1. We turn off the
+timestamp and add a prefix, which is the conventional look for a
+command-line tool.</li>
+</ul>
+<p>Try it three ways:</p>
+<pre><code class="language-text">$ go run .
+tally: usage: tally FILE.csv
+exit status 1
+$ go run . nope.csv
+tally: open nope.csv: no such file or directory
+exit status 1
+$ go run . coffee.csv
+tally: record on line 390: wrong number of fields
+exit status 1
+</code></pre>
+<p>The first two failures are our own error handling working as intended. The
+third is the data talking back: line 390 has the wrong number of fields. By
+default, <code>csv.Reader</code> insists that every record has as many fields as the
+first one, and <code>ReadAll</code> gives up at the first problem. For a data tool,
+that is the wrong policy. We want to <em>report</em> bad rows and keep going.</p>
+<h2 id="step-2-stream-the-records"><a class="header" href="#step-2-stream-the-records">Step 2: stream the records</a></h2>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"encoding/csv"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"os"
+)
+
+func main() {
+	log.SetFlags(0)
+	log.SetPrefix("tally: ")
+
+	if len(os.Args) != 2 {
+		log.Fatal("usage: tally FILE.csv")
+	}
+	f, err := os.Open(os.Args[1])
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f.Close()
+
+	r := csv.NewReader(f)
+	r.FieldsPerRecord = -1 // allow ragged rows; we will validate them ourselves
+
+	rows := 0
+	for {
+		rec, err := r.Read()
+		if errors.Is(err, io.EOF) {
+			break // the normal way a reader says "no more data"
+		}
+		if err != nil {
+			log.Fatal(err)
+		}
+		if rows &lt; 3 {
+			fmt.Printf("%d fields: %q\n", len(rec), rec)
+		}
+		rows++
+	}
+	fmt.Println("rows:", rows-1)
+}
+</code></pre>
+<p><span class="caption">Listing 2-2: Reading one record at a time</span></p>
+<pre><code class="language-text">$ go run . coffee.csv
+5 fields: ["date" "store" "product" "qty" "unit_price"]
+5 fields: ["2026-01-01" "Downtown" "latte" "11" "4.20"]
+5 fields: ["2026-01-01" "Downtown" "latte" "11" "4.20"]
+rows: 637
+</code></pre>
+<p>Two changes. <code>FieldsPerRecord = -1</code> tells the reader to accept ragged rows;
+we will check the field count ourselves, where we can say something useful
+about it. And we read in a loop until <code>Read</code> returns <strong><code>io.EOF</code></strong>, the
+sentinel error that every reader in Go uses to say “no more data”. <code>io.EOF</code>
+is not a failure, which is why it is checked <em>before</em> the general
+<code>err != nil</code>.</p>
+<p>Streaming also means memory use stays flat no matter how big the file is.
+That will matter in the million-row capstone.</p>
+<h2 id="step-3-give-the-rows-a-type"><a class="header" href="#step-3-give-the-rows-a-type">Step 3: give the rows a type</a></h2>
+<p>A record is a <code>[]string</code>. Every later step would have to remember that
+column 3 is the quantity and still needs converting. Instead, convert once,
+at the edge, into a struct, and let everything downstream work with typed
+values.</p>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"encoding/csv"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"os"
+	"strconv"
+)
+
+// A Sale is one row of the sales file.
+type Sale struct {
+	Date      string
+	Store     string
+	Product   string
+	Qty       int
+	UnitPrice float64
+}
+
+// parseSale turns one CSV record into a Sale, or explains what is wrong.
+func parseSale(rec []string) (Sale, error) {
+	if len(rec) != 5 {
+		return Sale{}, fmt.Errorf("want 5 fields, got %d", len(rec))
+	}
+	qty, err := strconv.Atoi(rec[3])
+	if err != nil {
+		return Sale{}, fmt.Errorf("qty: %w", err)
+	}
+	if qty &lt;= 0 {
+		return Sale{}, fmt.Errorf("qty: %d is not positive", qty)
+	}
+	price, err := strconv.ParseFloat(rec[4], 64)
+	if err != nil {
+		return Sale{}, fmt.Errorf("unit_price: %w", err)
+	}
+	return Sale{Date: rec[0], Store: rec[1], Product: rec[2], Qty: qty, UnitPrice: price}, nil
+}
+
+func main() {
+	log.SetFlags(0)
+	log.SetPrefix("tally: ")
+
+	if len(os.Args) != 2 {
+		log.Fatal("usage: tally FILE.csv")
+	}
+	f, err := os.Open(os.Args[1])
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f.Close()
+
+	r := csv.NewReader(f)
+	r.FieldsPerRecord = -1
+	if _, err := r.Read(); err != nil { // skip the header
+		log.Fatal(err)
+	}
+
+	var sales []Sale
+	for {
+		rec, err := r.Read()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			log.Fatal(err)
+		}
+		s, err := parseSale(rec)
+		if err != nil {
+			line, _ := r.FieldPos(0) // where did this record start?
+			fmt.Fprintf(os.Stderr, "skipping line %d: %v\n", line, err)
+			continue
+		}
+		sales = append(sales, s)
+	}
+	fmt.Printf("read %d sales; first: %+v\n", len(sales), sales[0])
+}
+</code></pre>
+<p><span class="caption">Listing 2-3: Parsing records into a Sale struct</span></p>
+<pre><code class="language-text">$ go run . coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+read 633 sales; first: {Date:2026-01-01 Store:Downtown Product:latte Qty:11 UnitPrice:4.2}
+</code></pre>
+<p>This is what “errors are values” looks like in a data program:</p>
+<ul>
+<li><code>parseSale</code> returns <code>(Sale, error)</code>. Each failure adds the column name to
+the underlying error with <code>fmt.Errorf("qty: %w", err)</code>, so the final
+message says what was wrong and where.</li>
+<li>The caller decides the policy: here, report and skip. <code>r.FieldPos(0)</code>
+gives the line where the record started, so the message points to the
+exact row.</li>
+<li>Problems go to <strong>stderr</strong> (<code>fmt.Fprintf(os.Stderr, …)</code>) and results go to
+stdout, so <code>tally coffee.csv &gt; report.txt</code> captures the report without the
+warnings.</li>
+<li><code>%+v</code> prints a struct with its field names, which is handy for debugging.</li>
+</ul>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>R instinct.</strong> <code>read.csv</code> would happily give you a <code>qty</code> column of type
+character because of that <code>"two"</code>, and <code>as.integer</code> would turn it into
+<code>NA</code> with a warning you might never see. Go makes you decide what happens
+to every bad value, one <code>if err != nil</code> at a time.</p>
+</blockquote>
+<h2 id="step-4-total-revenue-per-store"><a class="header" href="#step-4-total-revenue-per-store">Step 4: total revenue per store</a></h2>
+<p>Now group. A map from store to revenue seems obvious:</p>
+<p><span class="filename">File: main.go (end of main)</span></p>
+<pre><code class="language-go">	var revenue map[string]float64
+	for _, s := range sales {
+		revenue[s.Store] += float64(s.Qty) * s.UnitPrice
+	}
+	fmt.Println(revenue)
+}
+</code></pre>
+<p><span class="caption">Listing 2-4: Accumulating into a map. This panics.</span></p>
+<pre><code class="language-text">$ go run . coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+panic: assignment to entry in nil map
+
+goroutine 1 [running]:
+main.main()
+	/home/gopher/tally/main.go:79 +0x…
+exit status 2
+</code></pre>
+<p>This is a <strong>panic</strong>: a run-time error that stops the program. Read it from
+the top:</p>
+<ol>
+<li><strong><code>panic: assignment to entry in nil map</code></strong> is what went wrong.</li>
+<li><strong><code>goroutine 1 [running]:</code></strong> is which goroutine panicked. Goroutine 1 is
+always <code>main</code>. In Part III you will see dumps with many goroutines.</li>
+<li><strong><code>main.main()</code></strong> followed by <strong><code>/home/gopher/tally/main.go:79</code></strong> is the
+stack: the function and the exact line. The <code>+0x…</code> is an offset into the
+machine code, which you can ignore.</li>
+<li><strong><code>exit status 2</code></strong> is how <code>go run</code> reports that the program died.</li>
+</ol>
+<p><code>var revenue map[string]float64</code> declares a map but does not create one: its
+value is <code>nil</code>. A nil map can be <em>read</em> (every key gives <code>0</code>), but writing to
+it panics. Create it with <code>make</code>:</p>
+<p><span class="filename">File: main.go (end of main)</span></p>
+<pre><code class="language-go">	revenue := make(map[string]float64) // or: map[string]float64{}
+	for _, s := range sales {
+		revenue[s.Store] += float64(s.Qty) * s.UnitPrice
+	}
+
+	// Ranging over a map visits keys in random order. Sort them first.
+	for _, store := range slices.Sorted(maps.Keys(revenue)) {
+		fmt.Printf("%-10s %9.2f\n", store, revenue[store])
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 2-5: make the map; sort the keys</span></p>
+<pre><code class="language-text">$ go run . coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+Airport      3419.20
+Downtown     3553.40
+Harbor       3589.55
+Uptown       3784.50
+</code></pre>
+<p>The keys are sorted before printing because map iteration order is random.
+Without the sort, the stores would come out in a different order on every
+run, which is fine for a computer and maddening for a person diffing two
+reports.</p>
+<h2 id="step-5-more-than-one-number-per-group"><a class="header" href="#step-5-more-than-one-number-per-group">Step 5: more than one number per group</a></h2>
+<p>We also want a count of sales per group, so the map value becomes a struct.
+The natural thing to write does not compile:</p>
+<p><span class="filename">File: main.go (end of main)</span></p>
+<pre><code class="language-go">	totals := make(map[string]Row)
+	for _, s := range sales {
+		totals[s.Store].Sales++
+		totals[s.Store].Revenue += float64(s.Qty) * s.UnitPrice
+	}
+	fmt.Println(totals)
+}
+</code></pre>
+<p><span class="caption">Listing 2-6: Assigning to a field of a map entry</span></p>
+<pre><code class="language-text">$ go run . coffee.csv
+# tally
+./main.go:86:3: cannot assign to struct field totals[s.Store].Sales in map
+./main.go:87:3: cannot assign to struct field totals[s.Store].Revenue in map
+</code></pre>
+<p>A map stores its values <em>inside</em> its own memory, and moves them around as
+it grows, so Go does not let you take the address of a map value or modify
+one in place. The idiom is <strong>copy, modify, write back</strong>:</p>
+<pre><code class="language-go">r := groups[k] // a copy; the zero Row if k is new
+r.Sales++
+r.Revenue += s.Revenue()
+groups[k] = r // store the updated copy
+</code></pre>
+<p>The zero value earns its keep again: a new key starts from an empty <code>Row</code>
+with no special case. (The alternative is a <code>map[string]*Row</code> of pointers.
+That works too, but it is more machinery than this needs.)</p>
+<h2 id="step-6-the-real-program"><a class="header" href="#step-6-the-real-program">Step 6: the real program</a></h2>
+<p>Time to put it together properly. <code>main.go</code> is getting long, and a Go
+package can be split across any number of files in the same folder. They
+all share one namespace, and the split is purely for humans. Here is the
+finished tool in three files.</p>
+<p><span class="filename">File: sales.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"encoding/csv"
+	"errors"
+	"fmt"
+	"io"
+	"strconv"
+)
+
+// A Sale is one row of the sales file.
+type Sale struct {
+	Date      string
+	Store     string
+	Product   string
+	Qty       int
+	UnitPrice float64
+}
+
+// Revenue is what the sale brought in.
+func (s Sale) Revenue() float64 {
+	return float64(s.Qty) * s.UnitPrice
+}
+
+// parseSale turns one CSV record into a Sale, or explains what is wrong.
+func parseSale(rec []string) (Sale, error) {
+	if len(rec) != 5 {
+		return Sale{}, fmt.Errorf("want 5 fields, got %d", len(rec))
+	}
+	qty, err := strconv.Atoi(rec[3])
+	if err != nil {
+		return Sale{}, fmt.Errorf("qty: %w", err)
+	}
+	if qty &lt;= 0 {
+		return Sale{}, fmt.Errorf("qty: %d is not positive", qty)
+	}
+	price, err := strconv.ParseFloat(rec[4], 64)
+	if err != nil {
+		return Sale{}, fmt.Errorf("unit_price: %w", err)
+	}
+	return Sale{Date: rec[0], Store: rec[1], Product: rec[2], Qty: qty, UnitPrice: price}, nil
+}
+
+// readSales reads a sales CSV that starts with a header row. Rows that do
+// not parse are skipped and described in bad; err is for problems that
+// stop the whole read.
+func readSales(r io.Reader) (sales []Sale, bad []error, err error) {
+	cr := csv.NewReader(r)
+	cr.FieldsPerRecord = -1 // ragged rows are reported by parseSale instead
+	if _, err := cr.Read(); err != nil {
+		return nil, nil, fmt.Errorf("reading header: %w", err)
+	}
+	for {
+		rec, err := cr.Read()
+		if errors.Is(err, io.EOF) {
+			return sales, bad, nil
+		}
+		if err != nil {
+			return nil, nil, err
+		}
+		s, err := parseSale(rec)
+		if err != nil {
+			line, _ := cr.FieldPos(0)
+			bad = append(bad, fmt.Errorf("line %d: %w", line, err))
+			continue
+		}
+		sales = append(sales, s)
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 2-7a: Reading and validating sales</span></p>
+<p><code>readSales</code> takes an <strong><code>io.Reader</code></strong>, not a file name. An <code>io.Reader</code> is
+anything with a <code>Read</code> method: a file, a network connection, a gzip stream,
+or a string in a test. This is the “small interfaces, defined by the user”
+idea from Chapter 0 in action, and Chapter 6 explores it properly. The three
+named results document what comes back.</p>
+<p><span class="filename">File: report.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"cmp"
+	"fmt"
+	"io"
+	"slices"
+	"strings"
+	"text/tabwriter"
+)
+
+// A Row is one line of the report: a group and its totals.
+type Row struct {
+	Key     string
+	Sales   int
+	Revenue float64
+}
+
+// groupers maps each -by value to the function that picks the group key.
+var groupers = map[string]func(Sale) string{
+	"store":   func(s Sale) string { return s.Store },
+	"product": func(s Sale) string { return s.Product },
+	"date":    func(s Sale) string { return s.Date },
+}
+
+// summarize groups sales by key and orders the groups by revenue, highest
+// first, breaking ties alphabetically so the output is always the same.
+func summarize(sales []Sale, key func(Sale) string) []Row {
+	groups := make(map[string]Row)
+	for _, s := range sales {
+		k := key(s)
+		r := groups[k] // the zero Row if k is new
+		r.Key = k
+		r.Sales++
+		r.Revenue += s.Revenue()
+		groups[k] = r // write the updated copy back
+	}
+
+	rows := make([]Row, 0, len(groups))
+	for _, r := range groups {
+		rows = append(rows, r)
+	}
+	slices.SortFunc(rows, func(a, b Row) int {
+		return cmp.Or(
+			cmp.Compare(b.Revenue, a.Revenue), // descending
+			strings.Compare(a.Key, b.Key),     // then A→Z
+		)
+	})
+	return rows
+}
+
+// printTable writes rows as an aligned, right-justified table.
+func printTable(w io.Writer, by string, rows []Row) error {
+	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', tabwriter.AlignRight)
+	fmt.Fprintf(tw, "%s\tsales\trevenue\t\n", by)
+	var sales int
+	var revenue float64
+	for _, r := range rows {
+		fmt.Fprintf(tw, "%s\t%d\t%.2f\t\n", r.Key, r.Sales, r.Revenue)
+		sales += r.Sales
+		revenue += r.Revenue
+	}
+	fmt.Fprintf(tw, "TOTAL\t%d\t%.2f\t\n", sales, revenue)
+	return tw.Flush()
+}
+</code></pre>
+<p><span class="caption">Listing 2-7b: Grouping, sorting and printing</span></p>
+<ul>
+<li><strong><code>groupers</code></strong> is a map from flag value to <em>function</em>. Adding “group by
+month” is one line. Functions are values, so there is no need for a
+<code>switch</code> that keeps growing.</li>
+<li><strong><code>slices.SortFunc</code></strong> takes a comparison function that returns a
+negative, zero or positive number. <code>cmp.Compare(b.Revenue, a.Revenue)</code>
+(note the swapped <code>b, a</code>) sorts descending, and <strong><code>cmp.Or</code></strong> returns its
+first non-zero argument, so it reads as “by revenue, then by name”. This
+is how you write a multi-key <code>arrange(desc(revenue), store)</code> in Go.</li>
+<li><strong><code>text/tabwriter</code></strong> aligns columns: write cells separated by <code>\t</code>, then
+<code>Flush</code>.</li>
+</ul>
+<p><span class="filename">File: main.go</span></p>
+<pre><code class="language-go">// Command tally summarises a sales CSV file by store, product or date.
+package main
+
+import (
+	"flag"
+	"fmt"
+	"io"
+	"log"
+	"os"
+)
+
+func main() {
+	log.SetFlags(0)
+	log.SetPrefix("tally: ")
+
+	by := flag.String("by", "store", "group by `column`: store, product or date")
+	top := flag.Int("top", 0, "show only the top `N` groups (0 means all)")
+	flag.Usage = func() {
+		fmt.Fprintln(flag.CommandLine.Output(), "usage: tally [flags] FILE.csv")
+		flag.PrintDefaults()
+	}
+	flag.Parse()
+	if flag.NArg() != 1 {
+		flag.Usage()
+		os.Exit(2)
+	}
+
+	if err := run(os.Stdout, os.Stderr, flag.Arg(0), *by, *top); err != nil {
+		log.Fatal(err)
+	}
+}
+
+// run does the real work. It takes its inputs as arguments and writes to
+// the writers it is given, which makes it easy to test.
+func run(stdout, stderr io.Writer, path, by string, top int) error {
+	key, ok := groupers[by]
+	if !ok {
+		return fmt.Errorf("cannot group by %q (want store, product or date)", by)
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	sales, bad, err := readSales(f)
+	if err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	for _, e := range bad {
+		fmt.Fprintln(stderr, "skipping", e)
+	}
+
+	rows := summarize(sales, key)
+	if top &gt; 0 &amp;&amp; top &lt; len(rows) {
+		rows = rows[:top]
+	}
+	return printTable(stdout, by, rows)
+}
+</code></pre>
+<p><span class="caption">Listing 2-7c: Flags and the run function</span></p>
+<p>The <code>flag</code> package parses <code>-by store -top 3</code> style options and generates
+<code>-h</code> help for free. The backquoted word in a flag’s description becomes the
+placeholder name in the help text.</p>
+<p>The most important design decision is the split between <code>main</code> and <code>run</code>.
+<code>main</code> is the only function that touches <code>os.Args</code>, <code>os.Exit</code> and
+<code>log.Fatal</code>. <code>run</code> takes plain arguments and <code>io.Writer</code>s and <strong>returns an
+error</strong>. That makes all the real work testable, and it is the shape of
+nearly every Go command-line tool.</p>
+<pre><code class="language-text">$ go run . coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+     store  sales   revenue
+    Uptown    161   3784.50
+    Harbor    155   3589.55
+  Downtown    159   3553.40
+   Airport    158   3419.20
+     TOTAL    633  14346.65
+$ go run . -by product -top 3 coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+     product  sales  revenue
+   cold brew     99  2731.50
+  cappuccino     94  2676.00
+       latte     83  2125.20
+       TOTAL    276  7532.70
+$ go run . -by flavour coffee.csv
+tally: cannot group by "flavour" (want store, product or date)
+exit status 1
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-warning">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
+<p><strong>Fighting the model.</strong> It is tempting to call <code>log.Fatal</code> wherever
+something goes wrong, deep inside <code>readSales</code> or <code>summarize</code>. It
+“works”, but now those functions can kill the whole program, cannot be
+tested (a test that calls them would exit), and cannot be reused by a
+caller that wants a different policy. Return errors up; decide what to do
+with them at the top.</p>
+</blockquote>
+<h2 id="step-7-tests"><a class="header" href="#step-7-tests">Step 7: tests</a></h2>
+<p><code>run</code> and friends were designed to be tested, so let’s test them.</p>
+<p><span class="filename">File: sales_test.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestParseSale(t *testing.T) {
+	good := []string{"2026-01-02", "Harbor", "latte", "3", "4.20"}
+	got, err := parseSale(good)
+	if err != nil {
+		t.Fatalf("parseSale(%q) error: %v", good, err)
+	}
+	want := Sale{Date: "2026-01-02", Store: "Harbor", Product: "latte", Qty: 3, UnitPrice: 4.20}
+	if got != want { // structs of comparable fields can be compared with ==
+		t.Errorf("parseSale(%q) = %+v, want %+v", good, got, want)
+	}
+}
+
+func TestParseSaleErrors(t *testing.T) {
+	tests := []struct {
+		name    string
+		rec     []string
+		wantErr string // a substring the error must contain
+	}{
+		{"short row", []string{"2026-01-02", "Harbor", "latte"}, "want 5 fields"},
+		{"qty not a number", []string{"d", "s", "p", "two", "1.00"}, "qty"},
+		{"negative qty", []string{"d", "s", "p", "-1", "1.00"}, "not positive"},
+		{"missing price", []string{"d", "s", "p", "1", ""}, "unit_price"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := parseSale(tt.rec)
+			if err == nil || !strings.Contains(err.Error(), tt.wantErr) {
+				t.Errorf("parseSale(%q) error = %v, want it to mention %q", tt.rec, err, tt.wantErr)
+			}
+		})
+	}
+}
+
+func TestReadSales(t *testing.T) {
+	in := strings.NewReader("date,store,product,qty,unit_price\n" +
+		"2026-01-01,Harbor,tea,2,2.50\n" +
+		"2026-01-01,Harbor,tea,oops,2.50\n" +
+		"2026-01-02,Uptown,latte,1,4.20\n")
+	sales, bad, err := readSales(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(sales) != 2 || len(bad) != 1 {
+		t.Fatalf("got %d sales and %d bad rows, want 2 and 1", len(sales), len(bad))
+	}
+	if !strings.HasPrefix(bad[0].Error(), "line 3:") {
+		t.Errorf("bad row error %q should start with its line number", bad[0])
+	}
+}
+</code></pre>
+<p><span class="filename">File: report_test.go</span></p>
+<pre><code class="language-go">package main
+
+import (
+	"bytes"
+	"slices"
+	"testing"
+)
+
+func TestSummarize(t *testing.T) {
+	sales := []Sale{
+		{Store: "B", Qty: 1, UnitPrice: 10},
+		{Store: "A", Qty: 2, UnitPrice: 5},
+		{Store: "C", Qty: 1, UnitPrice: 1},
+		{Store: "B", Qty: 1, UnitPrice: 2},
+	}
+	got := summarize(sales, groupers["store"])
+	want := []Row{
+		{"B", 2, 12},
+		{"A", 1, 10},
+		{"C", 1, 1},
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("summarize:\n got %v\nwant %v", got, want)
+	}
+}
+
+func TestRunRejectsUnknownGrouping(t *testing.T) {
+	var out, errOut bytes.Buffer
+	err := run(&amp;out, &amp;errOut, "coffee.csv", "flavour", 0)
+	if err == nil {
+		t.Fatal("want an error for -by flavour")
+	}
+}
+
+func TestRunTop(t *testing.T) {
+	var out, errOut bytes.Buffer
+	if err := run(&amp;out, &amp;errOut, "coffee.csv", "store", 2); err != nil {
+		t.Fatal(err)
+	}
+	want := `   store  sales  revenue
+  Uptown    161  3784.50
+  Harbor    155  3589.55
+   TOTAL    316  7374.05
+`
+	if out.String() != want {
+		t.Errorf("output:\n%s\nwant:\n%s", out.String(), want)
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 2-8: Tests for tally</span></p>
+<ul>
+<li><code>strings.NewReader</code> turns a string into an <code>io.Reader</code>, so <code>readSales</code>
+can be tested without touching the file system. That is the payoff of
+accepting an interface.</li>
+<li>Structs whose fields are all comparable can be compared with <code>==</code>, and
+<code>slices.Equal</code> compares slices element by element.</li>
+<li><code>TestRunTop</code> runs the whole program against the real data and compares
+the output exactly. Tests that check complete output like this are often
+called <em>golden</em> tests.</li>
+</ul>
+<pre><code class="language-text">$ go vet
+$ go test -cover
+PASS
+coverage: 77.4% of statements
+ok  	tally	0.00s
+$ go build
+$ ./tally -h
+usage: tally [flags] FILE.csv
+  -by column
+    	group by column: store, product or date (default "store")
+  -top N
+    	show only the top N groups (0 means all)
+$ ./tally -by product -top 3 coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+     product  sales  revenue
+   cold brew     99  2731.50
+  cappuccino     94  2676.00
+       latte     83  2125.20
+       TOTAL    276  7532.70
+</code></pre>
+<h2 id="how-the-other-languages-do-it"><a class="header" href="#how-the-other-languages-do-it">How the other languages do it</a></h2>
+<p>For comparison, the same report in Python (standard library only) and in
+dplyr. All three agree to the cent, which is itself a useful test.</p>
+<p><span class="filename">File: compare.py</span></p>
+<pre><code class="language-python">import csv
+from collections import defaultdict
+
+totals = defaultdict(lambda: [0, 0.0])
+with open("coffee.csv", newline="") as f:
+    for row in csv.DictReader(f):
+        try:
+            qty, price = int(row["qty"]), float(row["unit_price"])
+        except (TypeError, ValueError):
+            continue  # Python: exceptions decide what is "bad"
+        if qty &lt;= 0:
+            continue
+        totals[row["store"]][0] += 1
+        totals[row["store"]][1] += qty * price
+
+for store, (n, rev) in sorted(totals.items(), key=lambda kv: (-kv[1][1], kv[0])):
+    print(f"{store:&gt;8} {n:5d} {rev:8.2f}")
+</code></pre>
+<pre><code class="language-text">$ python3 compare.py
+  Uptown   161  3784.50
+  Harbor   155  3589.55
+Downtown   159  3553.40
+ Airport   158  3419.20
+</code></pre>
+<p><span class="filename">File: compare.R</span></p>
+<pre><code class="language-r">suppressPackageStartupMessages(library(dplyr))
+
+read.csv("coffee.csv", colClasses = "character") |&gt;
+  mutate(
+    qty = suppressWarnings(as.integer(qty)),          # "two" quietly becomes NA
+    unit_price = suppressWarnings(as.numeric(unit_price))
+  ) |&gt;
+  filter(!is.na(qty), !is.na(unit_price), qty &gt; 0) |&gt;
+  group_by(store) |&gt;
+  summarise(sales = n(), revenue = sum(qty * unit_price)) |&gt;
+  arrange(desc(revenue), store) |&gt;
+  mutate(revenue = sprintf("%.2f", revenue)) |&gt;
+  as.data.frame() |&gt;
+  print(row.names = FALSE)
+</code></pre>
+<pre><code class="language-text">$ Rscript compare.R
+    store sales revenue
+   Uptown   161 3784.50
+   Harbor   155 3589.55
+ Downtown   159 3553.40
+  Airport   158 3419.20
+</code></pre>
+<p>The R version is the shortest, and for exploring data it is the right
+tool. The Go version is the one you can hand to anyone as a single binary,
+that tells you exactly which rows it skipped and why, and that will still
+behave the same way in five years.</p>
+<h2 id="summary-1"><a class="header" href="#summary-1">Summary</a></h2>
+<ul>
+<li><code>os.Open</code> plus <code>defer f.Close()</code> is Go’s <code>with open(...)</code>.</li>
+<li>Read input as a stream, stop on <code>io.EOF</code>, and convert raw records into
+typed structs at the edge of the program.</li>
+<li>Errors carry context (<code>fmt.Errorf("qty: %w", err)</code>); the caller chooses
+the policy (skip, report or stop).</li>
+<li><code>make</code> maps before writing to them. Map values cannot be modified in
+place: copy, modify, write back.</li>
+<li>Sort map keys (or rows) before printing. <code>slices.SortFunc</code> with
+<code>cmp.Or(cmp.Compare(...), ...)</code> gives multi-key ordering.</li>
+<li>Keep <code>main</code> thin; put the work in <code>run(...) error</code> and test it.</li>
+</ul>
+<p><strong>Exercises:</strong> <code>parsesale</code>, <code>revenue</code>, <code>ranking</code>, and the checkpoint
+<code>topwords</code>.</p>
+<p><strong>Extend it yourself.</strong> These are not graded, but each one exercises
+something from this chapter:</p>
+<ol>
+<li>Add <code>-by month</code>, using the first seven characters of the date.</li>
+<li>Add an <code>avg</code> column: revenue per sale.</li>
+<li>Add <code>-csv</code>, which writes the report as CSV using <code>encoding/csv</code>’s
+<code>Writer</code> instead of <code>tabwriter</code>.</li>
+<li>Make <code>-strict</code> stop at the first bad row with a non-zero exit status.</li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-learngo-tool"><a class="header" href="#the-learngo-tool">The learngo Tool</a></h1>
+<p><code>learngo</code> is the companion command for this book. It runs the exercises,
+serves the book, and checks that every listing still works.</p>
+<h2 id="installing"><a class="header" href="#installing">Installing</a></h2>
+<p>From the repository root:</p>
+<pre><code class="language-text">$ go install ./cmd/learngo
+</code></pre>
+<p>That puts a <code>learngo</code> binary in <code>$(go env GOPATH)/bin</code> (usually <code>~/go/bin</code>;
+make sure it is on your <code>PATH</code>). You can also run it without installing:
+<code>go run ./cmd/learngo</code>.</p>
+<h2 id="working-through-the-exercises"><a class="header" href="#working-through-the-exercises">Working through the exercises</a></h2>
+<pre><code class="language-text">$ learngo
+━━ learngo ━━ exercise 1/20: hello (chapter 0)
+   edit: exercises/00_tour/hello/hello.go
+   running go test …
+
+    # exercises/00_tour/hello [exercises/00_tour/hello.test]
+    00_tour/hello/hello.go:10:9: undefined: fmt
+    FAIL	exercises/00_tour/hello [build failed]
+    FAIL
+
+✗ Not passing yet. Edit the file and save: the tests re-run automatically.
+  commands: [n]ext  [h]int  [r]erun  [l]ist  [p]rogress  [q]uit   (letter + Enter)
+</code></pre>
+<p>Watch mode always opens the <strong>first exercise that is not done yet</strong>. Edit
+the file in your editor; every time you save, the tests run again. When an
+exercise passes, type <code>n</code> and Enter to move on.</p>
+<p>Each exercise is an ordinary Go package with ordinary tests, so you can
+also work on it with plain Go commands:</p>
+<pre><code class="language-text">$ cd exercises
+$ go test ./00_tour/hello
+</code></pre>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>learngo</code> / <code>learngo watch</code></td><td>watch mode</td></tr>
+<tr><td><code>learngo list</code></td><td>every exercise, with ✓ for done and → for current</td></tr>
+<tr><td><code>learngo hint [name]</code></td><td>a hint (default: the current exercise)</td></tr>
+<tr><td><code>learngo run [name]</code></td><td>run one exercise’s tests once</td></tr>
+<tr><td><code>learngo progress</code></td><td>the skill map</td></tr>
+<tr><td><code>learngo solution name</code></td><td>the reference solution (asks first if you have not solved it)</td></tr>
+<tr><td><code>learngo reset name</code></td><td>restore an exercise to its original state (uses <code>git checkout</code>)</td></tr>
+<tr><td><code>learngo book</code></td><td>serve this book on <code>http://127.0.0.1:3737</code> and open it</td></tr>
+</tbody>
+</table>
+</div>
+<p>Progress is stored in <code>.learngo/state.json</code> in the repository root. It is
+just a list of finished exercises; delete it to start over.</p>
+<h2 id="kinds-of-exercise"><a class="header" href="#kinds-of-exercise">Kinds of exercise</a></h2>
+<ul>
+<li><strong>Fix it.</strong> The code does not compile, or compiles and fails. Read the
+message, find the cause, fix it. Most chapter 0 exercises are like this.</li>
+<li><strong>Make it pass.</strong> A stub with a <code>TODO</code>; the tests describe what to build.</li>
+<li><strong>Test the tests.</strong> You write the test and the tool grades it. In
+<code>tables</code>, your table must catch several deliberately buggy versions of
+a function (<em>mutants</em>).</li>
+<li><strong>Checkpoints.</strong> Problems with no starter code that mix ideas from
+several chapters, often from a few chapters back. That is the
+spaced-review part. Try them without the hint. They are what move a skill
+from level 3 to level 4 on the skill map.</li>
+</ul>
+<h2 id="for-maintainers-verify"><a class="header" href="#for-maintainers-verify">For maintainers: verify</a></h2>
+<p><code>learngo verify</code> is the check that keeps the book honest. It:</p>
+<ol>
+<li>runs <code>gofmt</code> and <code>go vet</code> on the tool, and the tool’s own tests;</li>
+<li>runs <strong>every listing</strong> in a fresh temporary module, exactly as a reader
+would, and compares the transcript with the <code>output.txt</code> the book
+prints (paths, timings and memory addresses are normalised);</li>
+<li>checks that <strong>every exercise fails</strong> as shipped, and <strong>passes</strong> with its
+reference solution applied via <code>go test -overlay</code> (with <code>-race</code>);</li>
+<li>checks that every <code>{{#include}}</code> in the book points at a real file, and
+that the embedded HTML book matches a fresh <code>mdbook build</code>.</li>
+</ol>
+<p>After editing a listing, <code>learngo verify -update -only listings</code> rewrites
+the recorded outputs. Review the diff, since that output is what readers
+will see. After editing the book, <code>learngo build-book</code> regenerates the
+embedded HTML (it needs <code>mdbook</code>).</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-c22b7243.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+$ go vet
+$ go test -cover
+PASS
+coverage: 77.4% of statements
+ok  	tally	0.00s
+$ go build
+$ ./tally -h
+usage: tally [flags] FILE.csv
+  -by column
+    	group by column: store, product or date (default "store")
+  -top N
+    	show only the top N groups (0 means all)
+$ ./tally -by product -top 3 coffee.csv
+skipping line 58: qty: strconv.Atoi: parsing "two": invalid syntax
+skipping line 212: unit_price: strconv.ParseFloat: parsing "": invalid syntax
+skipping line 390: want 5 fields, got 3
+skipping line 503: qty: -3 is not positive
+     product  sales  revenue
+   cold brew     99  2731.50
+  cappuccino     94  2676.00
+       latte     83  2125.20
+       TOTAL    276  7532.70

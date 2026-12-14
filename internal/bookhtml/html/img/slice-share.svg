@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Two slices sharing one backing array</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b4f56"/></marker></defs>
+  <rect x="0" y="0" width="760" height="300" rx="12" fill="#fbfaf7" stroke="#d8d4cc"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="13" fill="#1f2328">
+    <text x="24" y="34" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700">slices.Sort(xs) inside Median</text>
+    <rect x="24" y="50" width="150" height="56" rx="6" fill="#eef4fb" stroke="#4a78b0"/>
+    <text x="34" y="70">caller's xs</text>
+    <text x="34" y="92">ptr len=3 cap=3</text>
+    <rect x="24" y="124" width="150" height="56" rx="6" fill="#eef4fb" stroke="#4a78b0"/>
+    <text x="34" y="144">Median's xs</text>
+    <text x="34" y="166">ptr len=3 cap=3</text>
+    <line x1="174" y1="78" x2="236" y2="108" stroke="#4b4f56" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="174" y1="152" x2="236" y2="122" stroke="#4b4f56" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="240" y="96" width="120" height="36" fill="#fbeceb" stroke="#c0504d"/>
+    <line x1="280" y1="96" x2="280" y2="132" stroke="#c0504d"/><line x1="320" y1="96" x2="320" y2="132" stroke="#c0504d"/>
+    <text x="254" y="119">1</text><text x="294" y="119">2</text><text x="334" y="119">3</text>
+    <text x="240" y="152" font-size="12">one array, sorted in place:</text>
+    <text x="240" y="168" font-size="12">the caller sees [1 2 3]</text>
+
+    <text x="404" y="34" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700">s := slices.Clone(xs); slices.Sort(s)</text>
+    <rect x="404" y="50" width="150" height="56" rx="6" fill="#eef4fb" stroke="#4a78b0"/>
+    <text x="414" y="70">caller's xs</text>
+    <text x="414" y="92">ptr len=3 cap=3</text>
+    <rect x="404" y="124" width="150" height="56" rx="6" fill="#e9f6ec" stroke="#3c8d5a"/>
+    <text x="414" y="144">Median's s</text>
+    <text x="414" y="166">ptr len=3 cap=3</text>
+    <line x1="554" y1="78" x2="606" y2="78" stroke="#4b4f56" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="554" y1="152" x2="606" y2="152" stroke="#4b4f56" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="610" y="60" width="120" height="36" fill="#eef4fb" stroke="#4a78b0"/>
+    <line x1="650" y1="60" x2="650" y2="96" stroke="#4a78b0"/><line x1="690" y1="60" x2="690" y2="96" stroke="#4a78b0"/>
+    <text x="624" y="83">3</text><text x="664" y="83">1</text><text x="704" y="83">2</text>
+    <rect x="610" y="134" width="120" height="36" fill="#e9f6ec" stroke="#3c8d5a"/>
+    <line x1="650" y1="134" x2="650" y2="170" stroke="#3c8d5a"/><line x1="690" y1="134" x2="690" y2="170" stroke="#3c8d5a"/>
+    <text x="624" y="157">1</text><text x="664" y="157">2</text><text x="704" y="157">3</text>
+    <text x="610" y="190" font-size="12">two arrays: only the</text>
+    <text x="610" y="206" font-size="12">copy is sorted</text>
+  </g>
+  <text x="380" y="252" text-anchor="middle" font-size="13.5" fill="#1f2328">A slice is a small header (pointer, length, capacity). Passing it to a function copies the header,</text>
+  <text x="380" y="272" text-anchor="middle" font-size="13.5" fill="#1f2328">not the elements. Chapter 3 takes this apart properly.</text>
+</svg>

@@ -1,0 +1,5 @@
+$ go test
+# stats
+# [stats]
+./stats_test.go:25:26: (*testing.common).Errorf format %d has arg got of wrong type float64
+FAIL	stats [build failed]

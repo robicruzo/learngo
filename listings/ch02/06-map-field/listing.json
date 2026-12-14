@@ -1,0 +1,1 @@
+{"module": "tally", "data": ["../../../datasets/coffee.csv"], "commands": ["go run . coffee.csv"], "fail": true}

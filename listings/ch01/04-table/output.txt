@@ -1,0 +1,7 @@
+$ go test
+--- FAIL: TestMean (0.00s)
+    --- FAIL: TestMean/empty (0.00s)
+        stats_test.go:20: Mean([]) = NaN, want 0
+FAIL
+exit status 1
+FAIL	stats	0.00s

@@ -1,0 +1,28 @@
+[book]
+title = "Thinking in Go"
+description = "From LeetCode-medium to competent Go practitioner: idioms, concurrency, and real projects."
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/learngo.css"]
+no-section-label = true  # chapter numbers are written into titles (the book starts at Chapter 0)
+# Set site-url if you publish to GitHub Pages, e.g. "/learngo/".
+site-url = "/"
+
+[output.html.search]
+enable = true
+limit-results = 30
+use-boolean-and = true
+
+[output.html.print]
+enable = true
+
+[output.html.fold]
+enable = true
+level = 1

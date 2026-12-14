@@ -1,0 +1,715 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>1. The Test-First Loop - Thinking in Go</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="From LeetCode-medium to competent Go practitioner: idioms, concurrency, and real projects.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-0392ca55.css">
+        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/learngo-b8f23591.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-15362d09.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-07bc1337.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Thinking in Go</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="1-the-test-first-loop"><a class="header" href="#1-the-test-first-loop">1. The Test-First Loop</a></h1>
+<p>Go programmers test constantly, and the tooling makes it effortless: tests
+are ordinary Go code, <code>go test</code> needs no configuration, and the whole cycle
+of edit, save and test takes well under a second. This chapter builds a
+small statistics package <strong>test first</strong>. You write a test for behaviour
+that does not exist yet, watch it fail, make it pass, and tidy up. Along
+the way you will meet the shape of every Go test, table-driven tests, a real
+bug caught by a test, examples that double as documentation, and the
+<code>go vet</code> safety net.</p>
+<p>Start a new module. This one is a <strong>library</strong>, so the package is not
+<code>main</code>:</p>
+<pre><code class="language-text">$ mkdir stats &amp;&amp; cd stats
+$ go mod init stats
+</code></pre>
+<h2 id="red-a-test-for-code-that-does-not-exist"><a class="header" href="#red-a-test-for-code-that-does-not-exist">Red: a test for code that does not exist</a></h2>
+<p>We want <code>Mean</code>. Before writing it, write down what it should do, in a file
+whose name ends in <code>_test.go</code>:</p>
+<p><span class="filename">File: stats_test.go</span></p>
+<pre><code class="language-go">package stats
+
+import "testing"
+
+func TestMean(t *testing.T) {
+	got := Mean([]float64{1, 2, 3, 4})
+	want := 2.5
+	if got != want {
+		t.Errorf("Mean([1 2 3 4]) = %v, want %v", got, want)
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 1-1: The first test</span></p>
+<p>Every Go test has the same shape:</p>
+<ul>
+<li>It lives in a <code>_test.go</code> file, which <code>go build</code> ignores and <code>go test</code>
+compiles.</li>
+<li>It is a function named <code>TestXxx</code> that takes a <code>*testing.T</code>.</li>
+<li>It checks something and calls <code>t.Errorf</code> (or <code>t.Fatalf</code>) when the check
+fails. There is no <code>assert</code>. A test is plain Go: an <code>if</code> and a message.</li>
+</ul>
+<p>Run it:</p>
+<pre><code class="language-text">$ go test
+# stats [stats.test]
+./stats_test.go:6:9: undefined: Mean
+FAIL	stats [build failed]
+</code></pre>
+<p>The build failed, and that is the first useful piece of information: <code>Mean</code>
+does not exist. <code>[stats.test]</code> tells you the failure happened while
+building the <em>test</em> binary for package <code>stats</code>.</p>
+<h2 id="make-it-compile-then-watch-it-fail-properly"><a class="header" href="#make-it-compile-then-watch-it-fail-properly">Make it compile, then watch it fail properly</a></h2>
+<p>Add the smallest thing that compiles:</p>
+<p><span class="filename">File: stats.go</span></p>
+<pre><code class="language-go">// Package stats computes simple summary statistics.
+package stats
+
+// Mean returns the arithmetic mean of xs.
+func Mean(xs []float64) float64 {
+	return 0
+}
+</code></pre>
+<p><span class="caption">Listing 1-2: A stub that compiles</span></p>
+<pre><code class="language-text">$ go test
+--- FAIL: TestMean (0.00s)
+    stats_test.go:9: Mean([1 2 3 4]) = 0, want 2.5
+FAIL
+exit status 1
+FAIL	stats	0.00s
+</code></pre>
+<p>Now the test runs and fails <em>for the right reason</em>. Look at how much the
+message tells you: which test, which file and line, what was called, what
+came back and what was expected. The <code>got …, want …</code> phrasing is a strong Go
+convention. Write your failure messages so that someone reading only the
+message knows what went wrong.</p>
+<blockquote class="blockquote-tag blockquote-tag-tip">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>Why bother with the stub? Because a test you have never seen fail is a
+test you do not know works. If it passed against <code>return 0</code>, it would be
+checking nothing.</p>
+</blockquote>
+<h2 id="green"><a class="header" href="#green">Green</a></h2>
+<p><span class="filename">File: stats.go</span></p>
+<pre><code class="language-go">// Package stats computes simple summary statistics.
+package stats
+
+// Mean returns the arithmetic mean of xs.
+func Mean(xs []float64) float64 {
+	sum := 0.0
+	for _, x := range xs {
+		sum += x
+	}
+	return sum / float64(len(xs))
+}
+</code></pre>
+<p><span class="caption">Listing 1-3: Mean, for real</span></p>
+<pre><code class="language-text">$ go test
+PASS
+ok  	stats	0.00s
+$ go test -v
+=== RUN   TestMean
+--- PASS: TestMean (0.00s)
+PASS
+ok  	stats	0.00s
+</code></pre>
+<p><code>go test</code> is quiet when everything passes; <code>-v</code> lists each test. That is
+the whole loop:</p>
+<figure>
+<img class="diagram" src="img/red-green.svg" alt="A cycle of three boxes: red (write a failing test), green (simplest code that passes), refactor (tidy up while tests stay green), and back to red.">
+<figcaption>Figure 1-1: The test-first loop.</figcaption>
+</figure>
+<h2 id="table-driven-tests"><a class="header" href="#table-driven-tests">Table-driven tests</a></h2>
+<p>One example is not much of a test. The idiomatic way to check many cases is
+a <strong>table</strong>: a slice of anonymous structs, one per case, and a loop.</p>
+<p><span class="filename">File: stats_test.go</span></p>
+<pre><code class="language-go">package stats
+
+import "testing"
+
+func TestMean(t *testing.T) {
+	tests := []struct {
+		name string
+		xs   []float64
+		want float64
+	}{
+		{"four values", []float64{1, 2, 3, 4}, 2.5},
+		{"single value", []float64{7}, 7},
+		{"negatives", []float64{-2, 2, -4}, -4.0 / 3},
+		{"empty", nil, 0},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := Mean(tt.xs)
+			if got != tt.want {
+				t.Errorf("Mean(%v) = %v, want %v", tt.xs, got, tt.want)
+			}
+		})
+	}
+}
+</code></pre>
+<p><span class="caption">Listing 1-4: A table-driven test with subtests</span></p>
+<p><code>t.Run(name, func(t *testing.T) {...})</code> makes each row a <strong>subtest</strong> with
+its own name, so a failure tells you exactly which row broke, and
+<code>go test -run 'TestMean/empty'</code> reruns just that one.</p>
+<pre><code class="language-text">$ go test
+--- FAIL: TestMean (0.00s)
+    --- FAIL: TestMean/empty (0.00s)
+        stats_test.go:20: Mean([]) = NaN, want 0
+FAIL
+exit status 1
+FAIL	stats	0.00s
+</code></pre>
+<p>The new row found a real question: what is the mean of nothing? Our code
+computes <code>0 / 0.0</code>, which is <code>NaN</code>. (Notice also that <code>NaN != NaN</code>, so even
+<code>want: math.NaN()</code> could never pass.) Python’s <code>statistics.mean([])</code> raises
+an exception, and R’s <code>mean(c())</code> returns <code>NaN</code> without a word. Go’s answer
+is to put the possibility of failure <strong>in the signature</strong>.</p>
+<h2 id="errors-in-the-api"><a class="header" href="#errors-in-the-api">Errors in the API</a></h2>
+<p><span class="filename">File: stats.go</span></p>
+<pre><code class="language-go">// Package stats computes simple summary statistics.
+package stats
+
+import "errors"
+
+// ErrEmpty is returned when a statistic is requested for no data.
+var ErrEmpty = errors.New("stats: no data")
+
+// Mean returns the arithmetic mean of xs, or ErrEmpty if xs is empty.
+func Mean(xs []float64) (float64, error) {
+	if len(xs) == 0 {
+		return 0, ErrEmpty
+	}
+	sum := 0.0
+	for _, x := range xs {
+		sum += x
+	}
+	return sum / float64(len(xs)), nil
+}
+</code></pre>
+<p><span class="caption">Listing 1-5: Mean reports empty input as an error</span></p>
+<p><code>ErrEmpty</code> is a <strong>sentinel error</strong>: a package-level value that callers can
+check for. The tests change to match:</p>
+<p><span class="filename">File: stats_test.go</span></p>
+<pre><code class="language-go">package stats
+
+import (
+	"errors"
+	"testing"
+)
+
+func TestMean(t *testing.T) {
+	tests := []struct {
+		name string
+		xs   []float64
+		want float64
+	}{
+		{"four values", []float64{1, 2, 3, 4}, 2.5},
+		{"single value", []float64{7}, 7},
+		{"negatives", []float64{-2, 2, -4}, -4.0 / 3},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := Mean(tt.xs)
+			if err != nil {
+				t.Fatalf("Mean(%v) returned error: %v", tt.xs, err)
+			}
+			if got != tt.want {
+				t.Errorf("Mean(%v) = %v, want %v", tt.xs, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestMeanEmpty(t *testing.T) {
+	_, err := Mean(nil)
+	if !errors.Is(err, ErrEmpty) {
+		t.Errorf("Mean(nil) error = %v, want ErrEmpty", err)
+	}
+}
+</code></pre>
+<pre><code class="language-text">$ go test -v
+=== RUN   TestMean
+=== RUN   TestMean/four_values
+=== RUN   TestMean/single_value
+=== RUN   TestMean/negatives
+--- PASS: TestMean (0.00s)
+    --- PASS: TestMean/four_values (0.00s)
+    --- PASS: TestMean/single_value (0.00s)
+    --- PASS: TestMean/negatives (0.00s)
+=== RUN   TestMeanEmpty
+--- PASS: TestMeanEmpty (0.00s)
+PASS
+ok  	stats	0.00s
+</code></pre>
+<p>Two details worth copying:</p>
+<ul>
+<li><strong><code>t.Fatalf</code> versus <code>t.Errorf</code>.</strong> <code>Errorf</code> records a failure and keeps
+going, which is right when later checks are still meaningful. <code>Fatalf</code>
+stops this test (or subtest) immediately, which is right when continuing
+makes no sense, like comparing <code>got</code> after the call returned an error.</li>
+<li><strong><code>errors.Is(err, ErrEmpty)</code></strong> rather than <code>err == ErrEmpty</code>. Today they
+are the same, but <code>errors.Is</code> keeps working if <code>Mean</code> later wraps the
+error with more context.</li>
+</ul>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p><strong>The model.</strong> The test did more than catch a bug: it forced a design
+decision into the open. “Errors are values” means failure is part of a
+function’s <em>type</em>. Every caller of <code>Mean</code> now sees, right in the
+signature, that it can fail.</p>
+</blockquote>
+<h2 id="a-real-bug-median-and-the-shared-slice"><a class="header" href="#a-real-bug-median-and-the-shared-slice">A real bug: Median and the shared slice</a></h2>
+<p>Now <code>Median</code>. The obvious implementation sorts the data and takes the
+middle:</p>
+<p><span class="filename">File: stats.go</span></p>
+<pre><code class="language-go">// Package stats computes simple summary statistics.
+package stats
+
+import (
+	"errors"
+	"slices"
+)
+
+// ErrEmpty is returned when a statistic is requested for no data.
+var ErrEmpty = errors.New("stats: no data")
+
+// Mean returns the arithmetic mean of xs, or ErrEmpty if xs is empty.
+func Mean(xs []float64) (float64, error) {
+	if len(xs) == 0 {
+		return 0, ErrEmpty
+	}
+	sum := 0.0
+	for _, x := range xs {
+		sum += x
+	}
+	return sum / float64(len(xs)), nil
+}
+
+// Median returns the middle value of xs, or the mean of the two middle
+// values when len(xs) is even.
+func Median(xs []float64) (float64, error) {
+	if len(xs) == 0 {
+		return 0, ErrEmpty
+	}
+	slices.Sort(xs)
+	mid := len(xs) / 2
+	if len(xs)%2 == 1 {
+		return xs[mid], nil
+	}
+	return (xs[mid-1] + xs[mid]) / 2, nil
+}
+</code></pre>
+<p><span class="caption">Listing 1-6: Median, first attempt</span></p>
+<p>The tests check the answers, and one more thing: that <code>Median</code> leaves its
+input alone.</p>
+<p><span class="filename">File: median_test.go</span></p>
+<pre><code class="language-go">package stats
+
+import (
+	"slices"
+	"testing"
+)
+
+func TestMedian(t *testing.T) {
+	tests := []struct {
+		xs   []float64
+		want float64
+	}{
+		{[]float64{3, 1, 2}, 2},
+		{[]float64{4, 1, 3, 2}, 2.5},
+		{[]float64{5}, 5},
+	}
+	for _, tt := range tests {
+		got, err := Median(tt.xs)
+		if err != nil || got != tt.want {
+			t.Errorf("Median(%v) = %v, %v; want %v, nil", tt.xs, got, err, tt.want)
+		}
+	}
+}
+
+func TestMedianLeavesInputAlone(t *testing.T) {
+	xs := []float64{3, 1, 2}
+	before := slices.Clone(xs)
+	Median(xs)
+	if !slices.Equal(xs, before) {
+		t.Errorf("Median modified its input: before %v, after %v", before, xs)
+	}
+}
+</code></pre>
+<pre><code class="language-text">$ go test
+--- FAIL: TestMedianLeavesInputAlone (0.00s)
+    median_test.go:30: Median modified its input: before [3 1 2], after [1 2 3]
+FAIL
+exit status 1
+FAIL	stats	0.00s
+</code></pre>
+<p>Every median was right, and the caller’s data was still scrambled. Passing
+a slice to a function copies the slice <em>header</em> (a pointer, a length and a
+capacity) but not the elements. Both headers point at the same array, so
+<code>slices.Sort</code> sorted the caller’s data in place.</p>
+<figure>
+<img class="diagram" src="img/slice-share.svg" alt="Left: the caller&#39;s slice header and Median&#39;s slice header both point at one array, which is sorted in place. Right: after slices.Clone, Median&#39;s header points at its own copy.">
+<figcaption>Figure 1-2: Why sorting the argument changed the caller's data.</figcaption>
+</figure>
+<p>The fix is one line: sort a copy.</p>
+<p><span class="filename">File: stats.go (Median only)</span></p>
+<pre><code class="language-go">// Median returns the middle value of xs, or the mean of the two middle
+// values when len(xs) is even. It does not modify xs.
+func Median(xs []float64) (float64, error) {
+	if len(xs) == 0 {
+		return 0, ErrEmpty
+	}
+	s := slices.Clone(xs) // sort a copy, not the caller's data
+	slices.Sort(s)
+	mid := len(s) / 2
+	if len(s)%2 == 1 {
+		return s[mid], nil
+	}
+	return (s[mid-1] + s[mid]) / 2, nil
+}
+
+</code></pre>
+<p><span class="caption">Listing 1-7: Median sorts a clone</span></p>
+<pre><code class="language-text">$ go test
+PASS
+ok  	stats	0.00s
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p><strong>Python instinct.</strong> Python’s <code>sorted(xs)</code> returns a new list and
+<code>xs.sort()</code> sorts in place, so the name tells you which is which.
+Go’s <code>slices.Sort(xs)</code> is the in-place one; <code>slices.Sorted(...)</code> returns
+a new slice. In R everything is copy-on-modify, so this bug cannot
+happen there, and that is exactly why it is easy to miss when you come
+from R.</p>
+</blockquote>
+<h2 id="examples-documentation-that-cannot-go-stale"><a class="header" href="#examples-documentation-that-cannot-go-stale">Examples: documentation that cannot go stale</a></h2>
+<p>An <strong>example</strong> is a function named <code>ExampleXxx</code> in a test file, ending with
+an <code>// Output:</code> comment. <code>go test</code> runs it and checks the output, and
+<code>go doc</code> and pkg.go.dev display it as documentation.</p>
+<p><span class="filename">File: example_test.go</span></p>
+<pre><code class="language-go">package stats_test
+
+import (
+	"fmt"
+
+	"stats"
+)
+
+func ExampleMedian() {
+	m, err := stats.Median([]float64{7, 1, 4, 10})
+	if err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+	fmt.Println(m)
+	// Output: 5.5
+}
+</code></pre>
+<p><span class="caption">Listing 1-8: An example for Median</span></p>
+<pre><code class="language-text">$ go test -run Example -v
+=== RUN   ExampleMedian
+--- PASS: ExampleMedian (0.00s)
+PASS
+ok  	stats	0.00s
+$ go doc
+package stats // import "stats"
+
+Package stats computes simple summary statistics.
+
+var ErrEmpty = errors.New("stats: no data")
+func Mean(xs []float64) (float64, error)
+func Median(xs []float64) (float64, error)
+$ go doc Median
+package stats // import "stats"
+
+func Median(xs []float64) (float64, error)
+    Median returns the middle value of xs, or the mean of the two middle values
+    when len(xs) is even. It does not modify xs.
+
+</code></pre>
+<p>Notice <code>package stats_test</code> and <code>import "stats"</code>. Test files may declare
+the package with a <code>_test</code> suffix, which makes them an <strong>external test
+package</strong>: they can only use the exported API, exactly like a real user.
+That is the right home for examples. Tests that need to poke at unexported
+details stay in <code>package stats</code>.</p>
+<p>The doc comments we have been writing also pay off: <code>go doc</code> prints them.
+The convention is a full sentence that starts with the name being
+documented (“Median returns …”).</p>
+<h2 id="the-tools-have-opinions-too"><a class="header" href="#the-tools-have-opinions-too">The tools have opinions too</a></h2>
+<p><code>go test</code> runs a subset of <code>go vet</code>, Go’s checker for code that compiles
+but is almost certainly wrong. Suppose a tired programmer writes <code>%d</code> for a
+float in a test message:</p>
+<pre><code class="language-text">$ go test
+# stats
+# [stats]
+./stats_test.go:25:26: (*testing.common).Errorf format %d has arg got of wrong type float64
+FAIL	stats [build failed]
+</code></pre>
+<p>The test never ran: vet found a <code>Printf</code>-style call whose format does not
+match its arguments, and failed the build. Run <code>go vet</code> yourself for the
+full set of checks.</p>
+<h2 id="the-whole-loop"><a class="header" href="#the-whole-loop">The whole loop</a></h2>
+<p>Here is the check that every Go project’s CI runs in some form, and that
+you should run before you call anything done:</p>
+<pre><code class="language-text">$ gofmt -l .
+$ go vet
+$ go test -cover
+PASS
+coverage: 92.9% of statements
+ok  	stats	0.00s
+</code></pre>
+<p><span class="caption">Listing 1-9: Format, vet, test with coverage</span></p>
+<p><code>gofmt -l .</code> lists files whose formatting is off (none). <code>go vet</code> is quiet
+because it is happy. <code>-cover</code> reports how much of the package the tests
+executed. The missing 7% is <code>Median</code>’s empty-input branch. Can you add the
+test that covers it?</p>
+<blockquote class="blockquote-tag blockquote-tag-warning">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
+<p><strong>Fighting the model.</strong> Coming from <code>pytest</code> or <code>testthat</code>, you may reach
+for an assertion library (<code>assert.Equal(t, want, got)</code>). They exist, and
+plenty of Go projects use them. But the Go FAQ explains why the standard
+library has none: assertion helpers tend to stop at the first failure and
+produce generic messages, while a plain <code>if</code> plus <code>t.Errorf</code> makes you
+write a message that says what went wrong <em>in this domain</em>. Learn the
+plain style first; it is what you will read in the standard library and
+most open-source Go.</p>
+</blockquote>
+<h2 id="summary"><a class="header" href="#summary">Summary</a></h2>
+<ul>
+<li>Tests live in <code>_test.go</code> files: <code>func TestXxx(t *testing.T)</code>, an <code>if</code>,
+and a <code>got/want</code> message. No assertion library is needed.</li>
+<li>See it fail first. A compile error, then a real failure, then green.</li>
+<li>Table-driven tests with <code>t.Run</code> subtests are the default shape.</li>
+<li>Put failure in the signature: return <code>(T, error)</code>, and check sentinel
+errors with <code>errors.Is</code>.</li>
+<li>Slices share their backing array with the caller. Clone before you
+mutate data you were handed.</li>
+<li>Examples are tests that also document. <code>go doc</code> reads your doc comments.</li>
+<li>The daily loop: <code>gofmt -l .</code>, <code>go vet</code>, <code>go test -cover</code>.</li>
+</ul>
+<p><strong>Exercises:</strong> <code>mean</code>, <code>percentile</code>, <code>examples</code>, and the checkpoint
+<code>tables</code>, where <em>your</em> test gets graded.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch00-09-placement-check.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch02-00-project-tally.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch00-09-placement-check.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch02-00-project-tally.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-c22b7243.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

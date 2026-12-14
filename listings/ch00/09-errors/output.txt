@@ -1,0 +1,5 @@
+$ go run .
+ok: 42
+error: parse percent "abc": strconv.Atoi: parsing "abc": invalid syntax
+error: percent 250 out of range 0..100
+true

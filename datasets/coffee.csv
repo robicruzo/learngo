@@ -1,0 +1,638 @@
+date,store,product,qty,unit_price
+2026-01-01,Downtown,latte,11,4.20
+2026-01-01,Downtown,latte,11,4.20
+2026-01-01,Downtown,cappuccino,10,4.00
+2026-01-01,Downtown,cappuccino,10,4.00
+2026-01-01,Downtown,cold brew,10,4.50
+2026-01-01,Harbor,espresso,7,2.80
+2026-01-01,Harbor,cold brew,6,4.50
+2026-01-01,Harbor,espresso,1,2.80
+2026-01-01,Harbor,latte,12,4.20
+2026-01-01,Uptown,cold brew,10,4.50
+2026-01-01,Uptown,latte,11,4.20
+2026-01-01,Uptown,muffin,7,2.95
+2026-01-01,Uptown,latte,11,4.20
+2026-01-01,Uptown,espresso,2,2.80
+2026-01-01,Airport,tea,4,2.50
+2026-01-01,Airport,muffin,9,2.95
+2026-01-01,Airport,muffin,1,2.95
+2026-01-01,Airport,latte,2,4.20
+2026-01-01,Airport,tea,7,2.50
+2026-01-02,Downtown,latte,6,4.20
+2026-01-02,Downtown,muffin,8,2.95
+2026-01-02,Downtown,muffin,5,2.95
+2026-01-02,Downtown,tea,9,2.50
+2026-01-02,Downtown,latte,2,4.20
+2026-01-02,Downtown,cold brew,10,4.50
+2026-01-02,Harbor,latte,1,4.20
+2026-01-02,Harbor,espresso,11,2.80
+2026-01-02,Harbor,cold brew,9,4.50
+2026-01-02,Harbor,espresso,2,2.80
+2026-01-02,Harbor,tea,7,2.50
+2026-01-02,Harbor,muffin,4,2.95
+2026-01-02,Uptown,espresso,9,2.80
+2026-01-02,Uptown,espresso,10,2.80
+2026-01-02,Uptown,muffin,10,2.95
+2026-01-02,Uptown,croissant,7,3.25
+2026-01-02,Airport,tea,12,2.50
+2026-01-02,Airport,cold brew,7,4.50
+2026-01-02,Airport,cappuccino,6,4.00
+2026-01-02,Airport,tea,5,2.50
+2026-01-03,Downtown,cold brew,8,4.50
+2026-01-03,Downtown,tea,5,2.50
+2026-01-03,Downtown,cappuccino,5,4.00
+2026-01-03,Downtown,cappuccino,11,4.00
+2026-01-03,Harbor,cold brew,10,4.50
+2026-01-03,Harbor,croissant,8,3.25
+2026-01-03,Harbor,cold brew,1,4.50
+2026-01-03,Harbor,croissant,9,3.25
+2026-01-03,Harbor,tea,5,2.50
+2026-01-03,Uptown,tea,10,2.50
+2026-01-03,Uptown,croissant,5,3.25
+2026-01-03,Uptown,muffin,12,2.95
+2026-01-03,Uptown,espresso,1,2.80
+2026-01-03,Airport,cold brew,4,4.50
+2026-01-03,Airport,croissant,9,3.25
+2026-01-03,Airport,muffin,12,2.95
+2026-01-03,Airport,cappuccino,3,4.00
+2026-01-03,Airport,muffin,two,2.95
+2026-01-03,Airport,espresso,3,2.80
+2026-01-04,Downtown,cappuccino,7,4.00
+2026-01-04,Downtown,cold brew,4,4.50
+2026-01-04,Downtown,espresso,12,2.80
+2026-01-04,Downtown,muffin,11,2.95
+2026-01-04,Downtown,muffin,1,2.95
+2026-01-04,Downtown,latte,1,4.20
+2026-01-04,Harbor,latte,10,4.20
+2026-01-04,Harbor,cappuccino,9,4.00
+2026-01-04,Harbor,latte,9,4.20
+2026-01-04,Harbor,croissant,4,3.25
+2026-01-04,Uptown,cappuccino,8,4.00
+2026-01-04,Uptown,cappuccino,8,4.00
+2026-01-04,Uptown,tea,7,2.50
+2026-01-04,Uptown,latte,6,4.20
+2026-01-04,Uptown,cold brew,7,4.50
+2026-01-04,Uptown,cappuccino,3,4.00
+2026-01-04,Airport,cappuccino,6,4.00
+2026-01-04,Airport,muffin,8,2.95
+2026-01-04,Airport,latte,5,4.20
+2026-01-04,Airport,muffin,3,2.95
+2026-01-04,Airport,latte,12,4.20
+2026-01-05,Downtown,cappuccino,12,4.00
+2026-01-05,Downtown,tea,9,2.50
+2026-01-05,Downtown,tea,9,2.50
+2026-01-05,Downtown,espresso,2,2.80
+2026-01-05,Harbor,croissant,10,3.25
+2026-01-05,Harbor,cold brew,5,4.50
+2026-01-05,Harbor,cappuccino,9,4.00
+2026-01-05,Harbor,espresso,12,2.80
+2026-01-05,Harbor,tea,10,2.50
+2026-01-05,Uptown,muffin,7,2.95
+2026-01-05,Uptown,tea,4,2.50
+2026-01-05,Uptown,latte,9,4.20
+2026-01-05,Uptown,croissant,10,3.25
+2026-01-05,Uptown,muffin,5,2.95
+2026-01-05,Uptown,croissant,8,3.25
+2026-01-05,Airport,croissant,6,3.25
+2026-01-05,Airport,cold brew,10,4.50
+2026-01-05,Airport,latte,3,4.20
+2026-01-05,Airport,croissant,2,3.25
+2026-01-05,Airport,croissant,2,3.25
+2026-01-06,Downtown,latte,11,4.20
+2026-01-06,Downtown,croissant,3,3.25
+2026-01-06,Downtown,muffin,9,2.95
+2026-01-06,Downtown,tea,9,2.50
+2026-01-06,Downtown,latte,6,4.20
+2026-01-06,Harbor,croissant,4,3.25
+2026-01-06,Harbor,croissant,2,3.25
+2026-01-06,Harbor,croissant,8,3.25
+2026-01-06,Harbor,cappuccino,6,4.00
+2026-01-06,Harbor,croissant,9,3.25
+2026-01-06,Harbor,cold brew,7,4.50
+2026-01-06,Uptown,tea,1,2.50
+2026-01-06,Uptown,cappuccino,9,4.00
+2026-01-06,Uptown,latte,5,4.20
+2026-01-06,Uptown,latte,1,4.20
+2026-01-06,Airport,tea,4,2.50
+2026-01-06,Airport,cappuccino,7,4.00
+2026-01-06,Airport,espresso,12,2.80
+2026-01-06,Airport,muffin,5,2.95
+2026-01-06,Airport,cappuccino,7,4.00
+2026-01-06,Airport,espresso,7,2.80
+2026-01-07,Downtown,cappuccino,6,4.00
+2026-01-07,Downtown,latte,9,4.20
+2026-01-07,Downtown,espresso,8,2.80
+2026-01-07,Downtown,muffin,11,2.95
+2026-01-07,Downtown,cappuccino,9,4.00
+2026-01-07,Downtown,latte,6,4.20
+2026-01-07,Harbor,muffin,9,2.95
+2026-01-07,Harbor,espresso,12,2.80
+2026-01-07,Harbor,muffin,11,2.95
+2026-01-07,Harbor,espresso,8,2.80
+2026-01-07,Harbor,latte,5,4.20
+2026-01-07,Uptown,cappuccino,10,4.00
+2026-01-07,Uptown,latte,9,4.20
+2026-01-07,Uptown,latte,5,4.20
+2026-01-07,Uptown,cappuccino,4,4.00
+2026-01-07,Uptown,muffin,2,2.95
+2026-01-07,Uptown,cold brew,2,4.50
+2026-01-07,Airport,cold brew,10,4.50
+2026-01-07,Airport,cappuccino,6,4.00
+2026-01-07,Airport,cappuccino,9,4.00
+2026-01-07,Airport,latte,3,4.20
+2026-01-07,Airport,cappuccino,6,4.00
+2026-01-07,Airport,croissant,8,3.25
+2026-01-08,Downtown,cold brew,11,4.50
+2026-01-08,Downtown,croissant,12,3.25
+2026-01-08,Downtown,cappuccino,11,4.00
+2026-01-08,Downtown,espresso,8,2.80
+2026-01-08,Harbor,cold brew,8,4.50
+2026-01-08,Harbor,latte,5,4.20
+2026-01-08,Harbor,latte,4,4.20
+2026-01-08,Harbor,espresso,10,2.80
+2026-01-08,Harbor,muffin,5,2.95
+2026-01-08,Harbor,croissant,1,3.25
+2026-01-08,Uptown,croissant,8,3.25
+2026-01-08,Uptown,espresso,8,2.80
+2026-01-08,Uptown,espresso,12,2.80
+2026-01-08,Uptown,latte,6,4.20
+2026-01-08,Uptown,cold brew,7,4.50
+2026-01-08,Uptown,cold brew,4,4.50
+2026-01-08,Airport,tea,12,2.50
+2026-01-08,Airport,espresso,7,2.80
+2026-01-08,Airport,tea,9,2.50
+2026-01-08,Airport,cold brew,6,4.50
+2026-01-09,Downtown,cold brew,9,4.50
+2026-01-09,Downtown,latte,10,4.20
+2026-01-09,Downtown,croissant,6,3.25
+2026-01-09,Downtown,latte,11,4.20
+2026-01-09,Downtown,cold brew,10,4.50
+2026-01-09,Downtown,muffin,10,2.95
+2026-01-09,Harbor,tea,7,2.50
+2026-01-09,Harbor,croissant,3,3.25
+2026-01-09,Harbor,latte,9,4.20
+2026-01-09,Harbor,tea,1,2.50
+2026-01-09,Harbor,muffin,5,2.95
+2026-01-09,Uptown,cold brew,8,4.50
+2026-01-09,Uptown,espresso,5,2.80
+2026-01-09,Uptown,cappuccino,6,4.00
+2026-01-09,Uptown,cold brew,9,4.50
+2026-01-09,Uptown,croissant,2,3.25
+2026-01-09,Uptown,cold brew,6,4.50
+2026-01-09,Airport,croissant,3,3.25
+2026-01-09,Airport,espresso,11,2.80
+2026-01-09,Airport,latte,3,4.20
+2026-01-09,Airport,tea,12,2.50
+2026-01-09,Airport,cold brew,8,4.50
+2026-01-09,Airport,cappuccino,7,4.00
+2026-01-10,Downtown,croissant,9,3.25
+2026-01-10,Downtown,espresso,11,2.80
+2026-01-10,Downtown,cappuccino,11,4.00
+2026-01-10,Downtown,muffin,4,2.95
+2026-01-10,Downtown,cold brew,6,4.50
+2026-01-10,Harbor,cappuccino,7,4.00
+2026-01-10,Harbor,espresso,12,2.80
+2026-01-10,Harbor,espresso,5,2.80
+2026-01-10,Harbor,cappuccino,12,4.00
+2026-01-10,Uptown,cappuccino,6,4.00
+2026-01-10,Uptown,espresso,1,2.80
+2026-01-10,Uptown,cold brew,5,4.50
+2026-01-10,Uptown,cold brew,12,4.50
+2026-01-10,Airport,cappuccino,3,4.00
+2026-01-10,Airport,cappuccino,5,4.00
+2026-01-10,Airport,cold brew,5,4.50
+2026-01-10,Airport,cappuccino,11,4.00
+2026-01-10,Airport,tea,1,2.50
+2026-01-10,Airport,muffin,9,2.95
+2026-01-11,Downtown,muffin,1,2.95
+2026-01-11,Downtown,croissant,1,3.25
+2026-01-11,Downtown,tea,8,2.50
+2026-01-11,Downtown,tea,1,2.50
+2026-01-11,Downtown,croissant,6,3.25
+2026-01-11,Downtown,cappuccino,2,
+2026-01-11,Harbor,muffin,6,2.95
+2026-01-11,Harbor,muffin,7,2.95
+2026-01-11,Harbor,cappuccino,2,4.00
+2026-01-11,Harbor,espresso,4,2.80
+2026-01-11,Uptown,muffin,5,2.95
+2026-01-11,Uptown,latte,10,4.20
+2026-01-11,Uptown,espresso,5,2.80
+2026-01-11,Uptown,espresso,7,2.80
+2026-01-11,Airport,cold brew,12,4.50
+2026-01-11,Airport,cappuccino,4,4.00
+2026-01-11,Airport,espresso,10,2.80
+2026-01-11,Airport,cold brew,9,4.50
+2026-01-11,Airport,cold brew,3,4.50
+2026-01-11,Airport,muffin,9,2.95
+2026-01-12,Downtown,cold brew,3,4.50
+2026-01-12,Downtown,croissant,7,3.25
+2026-01-12,Downtown,muffin,9,2.95
+2026-01-12,Downtown,muffin,1,2.95
+2026-01-12,Downtown,muffin,2,2.95
+2026-01-12,Harbor,croissant,7,3.25
+2026-01-12,Harbor,croissant,7,3.25
+2026-01-12,Harbor,cappuccino,12,4.00
+2026-01-12,Harbor,muffin,6,2.95
+2026-01-12,Harbor,latte,4,4.20
+2026-01-12,Harbor,muffin,12,2.95
+2026-01-12,Uptown,cold brew,5,4.50
+2026-01-12,Uptown,tea,2,2.50
+2026-01-12,Uptown,cappuccino,5,4.00
+2026-01-12,Uptown,cappuccino,7,4.00
+2026-01-12,Uptown,cold brew,12,4.50
+2026-01-12,Airport,latte,6,4.20
+2026-01-12,Airport,latte,6,4.20
+2026-01-12,Airport,cold brew,6,4.50
+2026-01-12,Airport,latte,6,4.20
+2026-01-13,Downtown,cold brew,1,4.50
+2026-01-13,Downtown,muffin,9,2.95
+2026-01-13,Downtown,croissant,3,3.25
+2026-01-13,Downtown,cold brew,2,4.50
+2026-01-13,Downtown,cold brew,2,4.50
+2026-01-13,Harbor,croissant,9,3.25
+2026-01-13,Harbor,muffin,10,2.95
+2026-01-13,Harbor,croissant,1,3.25
+2026-01-13,Harbor,cappuccino,10,4.00
+2026-01-13,Harbor,croissant,8,3.25
+2026-01-13,Uptown,espresso,12,2.80
+2026-01-13,Uptown,cold brew,9,4.50
+2026-01-13,Uptown,muffin,3,2.95
+2026-01-13,Uptown,cappuccino,8,4.00
+2026-01-13,Uptown,tea,12,2.50
+2026-01-13,Uptown,croissant,11,3.25
+2026-01-13,Airport,espresso,4,2.80
+2026-01-13,Airport,latte,3,4.20
+2026-01-13,Airport,muffin,7,2.95
+2026-01-13,Airport,muffin,11,2.95
+2026-01-13,Airport,tea,5,2.50
+2026-01-14,Downtown,cappuccino,8,4.00
+2026-01-14,Downtown,latte,2,4.20
+2026-01-14,Downtown,cold brew,3,4.50
+2026-01-14,Downtown,cappuccino,1,4.00
+2026-01-14,Harbor,croissant,10,3.25
+2026-01-14,Harbor,croissant,8,3.25
+2026-01-14,Harbor,muffin,5,2.95
+2026-01-14,Harbor,cold brew,12,4.50
+2026-01-14,Uptown,latte,4,4.20
+2026-01-14,Uptown,cappuccino,2,4.00
+2026-01-14,Uptown,croissant,2,3.25
+2026-01-14,Uptown,tea,7,2.50
+2026-01-14,Uptown,muffin,4,2.95
+2026-01-14,Uptown,latte,8,4.20
+2026-01-14,Airport,espresso,10,2.80
+2026-01-14,Airport,espresso,7,2.80
+2026-01-14,Airport,croissant,4,3.25
+2026-01-14,Airport,tea,11,2.50
+2026-01-15,Downtown,latte,10,4.20
+2026-01-15,Downtown,croissant,3,3.25
+2026-01-15,Downtown,latte,10,4.20
+2026-01-15,Downtown,tea,4,2.50
+2026-01-15,Harbor,cappuccino,1,4.00
+2026-01-15,Harbor,espresso,8,2.80
+2026-01-15,Harbor,latte,7,4.20
+2026-01-15,Harbor,tea,8,2.50
+2026-01-15,Harbor,cappuccino,9,4.00
+2026-01-15,Uptown,latte,10,4.20
+2026-01-15,Uptown,tea,10,2.50
+2026-01-15,Uptown,espresso,8,2.80
+2026-01-15,Uptown,cappuccino,5,4.00
+2026-01-15,Airport,cold brew,4,4.50
+2026-01-15,Airport,tea,7,2.50
+2026-01-15,Airport,espresso,3,2.80
+2026-01-15,Airport,cold brew,9,4.50
+2026-01-16,Downtown,tea,8,2.50
+2026-01-16,Downtown,cold brew,9,4.50
+2026-01-16,Downtown,latte,1,4.20
+2026-01-16,Downtown,espresso,7,2.80
+2026-01-16,Downtown,tea,4,2.50
+2026-01-16,Harbor,cold brew,11,4.50
+2026-01-16,Harbor,cappuccino,7,4.00
+2026-01-16,Harbor,tea,5,2.50
+2026-01-16,Harbor,espresso,11,2.80
+2026-01-16,Harbor,croissant,6,3.25
+2026-01-16,Uptown,tea,7,2.50
+2026-01-16,Uptown,latte,9,4.20
+2026-01-16,Uptown,cappuccino,8,4.00
+2026-01-16,Uptown,cappuccino,5,4.00
+2026-01-16,Uptown,tea,4,2.50
+2026-01-16,Uptown,espresso,3,2.80
+2026-01-16,Airport,muffin,8,2.95
+2026-01-16,Airport,cold brew,6,4.50
+2026-01-16,Airport,cappuccino,4,4.00
+2026-01-16,Airport,cold brew,4,4.50
+2026-01-16,Airport,cold brew,3,4.50
+2026-01-17,Downtown,cappuccino,8,4.00
+2026-01-17,Downtown,muffin,6,2.95
+2026-01-17,Downtown,muffin,4,2.95
+2026-01-17,Downtown,cappuccino,10,4.00
+2026-01-17,Downtown,cold brew,2,4.50
+2026-01-17,Downtown,croissant,8,3.25
+2026-01-17,Harbor,croissant,1,3.25
+2026-01-17,Harbor,muffin,12,2.95
+2026-01-17,Harbor,cappuccino,3,4.00
+2026-01-17,Harbor,espresso,10,2.80
+2026-01-17,Harbor,cappuccino,11,4.00
+2026-01-17,Uptown,croissant,7,3.25
+2026-01-17,Uptown,muffin,7,2.95
+2026-01-17,Uptown,latte,1,4.20
+2026-01-17,Uptown,espresso,6,2.80
+2026-01-17,Uptown,espresso,9,2.80
+2026-01-17,Uptown,cold brew,11,4.50
+2026-01-17,Airport,cold brew,8,4.50
+2026-01-17,Airport,croissant,1,3.25
+2026-01-17,Airport,latte,3,4.20
+2026-01-17,Airport,cappuccino,12,4.00
+2026-01-17,Airport,tea,11,2.50
+2026-01-17,Airport,tea,4,2.50
+2026-01-18,Downtown,cold brew,4,4.50
+2026-01-18,Downtown,cold brew,2,4.50
+2026-01-18,Downtown,cappuccino,7,4.00
+2026-01-18,Downtown,espresso,8,2.80
+2026-01-18,Downtown,tea,9,2.50
+2026-01-18,Downtown,cappuccino,7,4.00
+2026-01-18,Harbor,cold brew,1,4.50
+2026-01-18,Harbor,muffin,4,2.95
+2026-01-18,Harbor,tea,12,2.50
+2026-01-18,Harbor,cappuccino,3,4.00
+2026-01-18,Uptown,tea,6,2.50
+2026-01-18,Uptown,cappuccino,3,4.00
+2026-01-18,Uptown,cold brew,7,4.50
+2026-01-18,Uptown,cold brew,12,4.50
+2026-01-18,Uptown,espresso,7,2.80
+2026-01-18,Uptown,croissant,3,3.25
+2026-01-18,Airport,latte,3,4.20
+2026-01-18,Airport,muffin,1,2.95
+2026-01-18,Airport,cappuccino,9,4.00
+2026-01-18,Airport,tea,8,2.50
+2026-01-18,Airport,cold brew,1,4.50
+2026-01-19,Downtown,cappuccino,5,4.00
+2026-01-19,Downtown,cappuccino,9,4.00
+2026-01-19,Downtown,tea,9,2.50
+2026-01-19,Downtown,tea,11,2.50
+2026-01-19,Downtown,cold brew,7,4.50
+2026-01-19,Downtown,tea,10,2.50
+2026-01-19,Harbor,cold brew,5,4.50
+2026-01-19,Harbor,tea,9,2.50
+2026-01-19,Harbor,muffin,10,2.95
+2026-01-19,Harbor,croissant,7,3.25
+2026-01-19,Harbor,muffin,2,2.95
+2026-01-19,Harbor,latte,5,4.20
+2026-01-19,Uptown,espresso,11,2.80
+2026-01-19,Uptown,croissant,8,3.25
+2026-01-19,Uptown,tea,4,2.50
+2026-01-19,Uptown,espresso,1,2.80
+2026-01-19,Uptown,cappuccino,6,4.00
+2026-01-19,Uptown,cold brew,6,4.50
+2026-01-19,Airport,muffin,4,2.95
+2026-01-19,Airport,muffin,7,2.95
+2026-01-19,Airport,muffin,11,2.95
+2026-01-19,Airport,tea,11,2.50
+2026-01-20,Downtown,muffin
+2026-01-20,Downtown,cold brew,12,4.50
+2026-01-20,Downtown,cold brew,2,4.50
+2026-01-20,Downtown,tea,12,2.50
+2026-01-20,Downtown,espresso,11,2.80
+2026-01-20,Downtown,latte,1,4.20
+2026-01-20,Harbor,cappuccino,11,4.00
+2026-01-20,Harbor,muffin,7,2.95
+2026-01-20,Harbor,espresso,1,2.80
+2026-01-20,Harbor,espresso,2,2.80
+2026-01-20,Harbor,cappuccino,5,4.00
+2026-01-20,Uptown,muffin,9,2.95
+2026-01-20,Uptown,latte,12,4.20
+2026-01-20,Uptown,croissant,1,3.25
+2026-01-20,Uptown,tea,12,2.50
+2026-01-20,Uptown,espresso,9,2.80
+2026-01-20,Uptown,latte,6,4.20
+2026-01-20,Airport,latte,2,4.20
+2026-01-20,Airport,muffin,3,2.95
+2026-01-20,Airport,croissant,8,3.25
+2026-01-20,Airport,muffin,4,2.95
+2026-01-20,Airport,latte,7,4.20
+2026-01-21,Downtown,muffin,1,2.95
+2026-01-21,Downtown,cold brew,2,4.50
+2026-01-21,Downtown,croissant,9,3.25
+2026-01-21,Downtown,latte,3,4.20
+2026-01-21,Downtown,croissant,11,3.25
+2026-01-21,Harbor,cappuccino,11,4.00
+2026-01-21,Harbor,muffin,4,2.95
+2026-01-21,Harbor,cold brew,7,4.50
+2026-01-21,Harbor,muffin,11,2.95
+2026-01-21,Uptown,muffin,10,2.95
+2026-01-21,Uptown,tea,4,2.50
+2026-01-21,Uptown,cappuccino,9,4.00
+2026-01-21,Uptown,latte,9,4.20
+2026-01-21,Uptown,tea,10,2.50
+2026-01-21,Uptown,latte,9,4.20
+2026-01-21,Airport,muffin,5,2.95
+2026-01-21,Airport,muffin,5,2.95
+2026-01-21,Airport,tea,11,2.50
+2026-01-21,Airport,croissant,5,3.25
+2026-01-21,Airport,cold brew,7,4.50
+2026-01-22,Downtown,tea,2,2.50
+2026-01-22,Downtown,muffin,3,2.95
+2026-01-22,Downtown,muffin,8,2.95
+2026-01-22,Downtown,muffin,10,2.95
+2026-01-22,Downtown,cappuccino,12,4.00
+2026-01-22,Harbor,latte,9,4.20
+2026-01-22,Harbor,tea,7,2.50
+2026-01-22,Harbor,croissant,10,3.25
+2026-01-22,Harbor,latte,4,4.20
+2026-01-22,Harbor,latte,10,4.20
+2026-01-22,Harbor,cold brew,2,4.50
+2026-01-22,Uptown,espresso,12,2.80
+2026-01-22,Uptown,croissant,6,3.25
+2026-01-22,Uptown,muffin,11,2.95
+2026-01-22,Uptown,croissant,7,3.25
+2026-01-22,Uptown,cappuccino,12,4.00
+2026-01-22,Airport,muffin,7,2.95
+2026-01-22,Airport,latte,9,4.20
+2026-01-22,Airport,cold brew,5,4.50
+2026-01-22,Airport,croissant,7,3.25
+2026-01-22,Airport,cold brew,2,4.50
+2026-01-23,Downtown,cappuccino,8,4.00
+2026-01-23,Downtown,muffin,12,2.95
+2026-01-23,Downtown,muffin,6,2.95
+2026-01-23,Downtown,cappuccino,3,4.00
+2026-01-23,Harbor,muffin,10,2.95
+2026-01-23,Harbor,tea,12,2.50
+2026-01-23,Harbor,muffin,3,2.95
+2026-01-23,Harbor,latte,7,4.20
+2026-01-23,Harbor,latte,11,4.20
+2026-01-23,Uptown,tea,6,2.50
+2026-01-23,Uptown,tea,5,2.50
+2026-01-23,Uptown,cold brew,5,4.50
+2026-01-23,Uptown,cappuccino,5,4.00
+2026-01-23,Airport,cappuccino,1,4.00
+2026-01-23,Airport,muffin,12,2.95
+2026-01-23,Airport,espresso,2,2.80
+2026-01-23,Airport,tea,10,2.50
+2026-01-23,Airport,muffin,10,2.95
+2026-01-23,Airport,croissant,7,3.25
+2026-01-24,Downtown,croissant,3,3.25
+2026-01-24,Downtown,croissant,1,3.25
+2026-01-24,Downtown,cappuccino,10,4.00
+2026-01-24,Downtown,tea,1,2.50
+2026-01-24,Downtown,espresso,10,2.80
+2026-01-24,Downtown,espresso,4,2.80
+2026-01-24,Harbor,espresso,7,2.80
+2026-01-24,Harbor,cold brew,6,4.50
+2026-01-24,Harbor,croissant,11,3.25
+2026-01-24,Harbor,latte,4,4.20
+2026-01-24,Harbor,croissant,2,3.25
+2026-01-24,Harbor,cold brew,6,4.50
+2026-01-24,Uptown,croissant,9,3.25
+2026-01-24,Uptown,muffin,8,2.95
+2026-01-24,Uptown,croissant,11,3.25
+2026-01-24,Uptown,croissant,3,3.25
+2026-01-24,Uptown,croissant,5,3.25
+2026-01-24,Airport,espresso,5,2.80
+2026-01-24,Airport,croissant,9,3.25
+2026-01-24,Airport,cold brew,4,4.50
+2026-01-24,Airport,tea,2,2.50
+2026-01-24,Airport,cappuccino,9,4.00
+2026-01-24,Airport,croissant,12,3.25
+2026-01-25,Downtown,muffin,9,2.95
+2026-01-25,Downtown,tea,4,2.50
+2026-01-25,Downtown,espresso,6,2.80
+2026-01-25,Downtown,espresso,11,2.80
+2026-01-25,Downtown,cold brew,3,4.50
+2026-01-25,Downtown,latte,8,4.20
+2026-01-25,Harbor,espresso,11,2.80
+2026-01-25,Harbor,croissant,6,3.25
+2026-01-25,Harbor,croissant,-3,3.25
+2026-01-25,Harbor,latte,3,4.20
+2026-01-25,Harbor,tea,7,2.50
+2026-01-25,Harbor,cold brew,6,4.50
+2026-01-25,Uptown,espresso,12,2.80
+2026-01-25,Uptown,croissant,7,3.25
+2026-01-25,Uptown,croissant,10,3.25
+2026-01-25,Uptown,muffin,4,2.95
+2026-01-25,Uptown,cappuccino,9,4.00
+2026-01-25,Uptown,cold brew,3,4.50
+2026-01-25,Airport,tea,9,2.50
+2026-01-25,Airport,croissant,4,3.25
+2026-01-25,Airport,cappuccino,10,4.00
+2026-01-25,Airport,muffin,6,2.95
+2026-01-26,Downtown,espresso,7,2.80
+2026-01-26,Downtown,latte,2,4.20
+2026-01-26,Downtown,espresso,12,2.80
+2026-01-26,Downtown,croissant,4,3.25
+2026-01-26,Harbor,croissant,2,3.25
+2026-01-26,Harbor,espresso,8,2.80
+2026-01-26,Harbor,tea,7,2.50
+2026-01-26,Harbor,espresso,2,2.80
+2026-01-26,Uptown,tea,6,2.50
+2026-01-26,Uptown,espresso,7,2.80
+2026-01-26,Uptown,espresso,3,2.80
+2026-01-26,Uptown,muffin,1,2.95
+2026-01-26,Uptown,muffin,11,2.95
+2026-01-26,Airport,cappuccino,5,4.00
+2026-01-26,Airport,croissant,1,3.25
+2026-01-26,Airport,tea,6,2.50
+2026-01-26,Airport,espresso,11,2.80
+2026-01-27,Downtown,tea,7,2.50
+2026-01-27,Downtown,tea,5,2.50
+2026-01-27,Downtown,cappuccino,1,4.00
+2026-01-27,Downtown,cappuccino,7,4.00
+2026-01-27,Downtown,espresso,5,2.80
+2026-01-27,Downtown,cold brew,11,4.50
+2026-01-27,Harbor,tea,4,2.50
+2026-01-27,Harbor,latte,5,4.20
+2026-01-27,Harbor,cappuccino,3,4.00
+2026-01-27,Harbor,tea,10,2.50
+2026-01-27,Harbor,croissant,5,3.25
+2026-01-27,Harbor,cappuccino,9,4.00
+2026-01-27,Uptown,latte,3,4.20
+2026-01-27,Uptown,tea,4,2.50
+2026-01-27,Uptown,muffin,9,2.95
+2026-01-27,Uptown,tea,11,2.50
+2026-01-27,Uptown,croissant,4,3.25
+2026-01-27,Uptown,latte,12,4.20
+2026-01-27,Airport,cold brew,1,4.50
+2026-01-27,Airport,croissant,2,3.25
+2026-01-27,Airport,croissant,10,3.25
+2026-01-27,Airport,tea,4,2.50
+2026-01-27,Airport,croissant,6,3.25
+2026-01-27,Airport,cappuccino,6,4.00
+2026-01-28,Downtown,latte,1,4.20
+2026-01-28,Downtown,croissant,1,3.25
+2026-01-28,Downtown,muffin,5,2.95
+2026-01-28,Downtown,muffin,1,2.95
+2026-01-28,Downtown,muffin,1,2.95
+2026-01-28,Harbor,croissant,5,3.25
+2026-01-28,Harbor,espresso,7,2.80
+2026-01-28,Harbor,cappuccino,6,4.00
+2026-01-28,Harbor,cold brew,4,4.50
+2026-01-28,Harbor,croissant,7,3.25
+2026-01-28,Uptown,espresso,1,2.80
+2026-01-28,Uptown,cold brew,2,4.50
+2026-01-28,Uptown,cold brew,6,4.50
+2026-01-28,Uptown,croissant,12,3.25
+2026-01-28,Uptown,cappuccino,3,4.00
+2026-01-28,Airport,latte,6,4.20
+2026-01-28,Airport,tea,11,2.50
+2026-01-28,Airport,cappuccino,11,4.00
+2026-01-28,Airport,latte,4,4.20
+2026-01-28,Airport,croissant,7,3.25
+2026-01-28,Airport,muffin,6,2.95
+2026-01-29,Downtown,espresso,6,2.80
+2026-01-29,Downtown,espresso,5,2.80
+2026-01-29,Downtown,latte,1,4.20
+2026-01-29,Downtown,latte,1,4.20
+2026-01-29,Harbor,croissant,4,3.25
+2026-01-29,Harbor,tea,1,2.50
+2026-01-29,Harbor,muffin,1,2.95
+2026-01-29,Harbor,latte,10,4.20
+2026-01-29,Uptown,croissant,7,3.25
+2026-01-29,Uptown,espresso,6,2.80
+2026-01-29,Uptown,muffin,5,2.95
+2026-01-29,Uptown,tea,4,2.50
+2026-01-29,Airport,muffin,6,2.95
+2026-01-29,Airport,cold brew,1,4.50
+2026-01-29,Airport,cold brew,1,4.50
+2026-01-29,Airport,espresso,9,2.80
+2026-01-29,Airport,muffin,9,2.95
+2026-01-29,Airport,muffin,6,2.95
+2026-01-30,Downtown,croissant,9,3.25
+2026-01-30,Downtown,cappuccino,11,4.00
+2026-01-30,Downtown,tea,1,2.50
+2026-01-30,Downtown,espresso,9,2.80
+2026-01-30,Downtown,croissant,1,3.25
+2026-01-30,Downtown,tea,6,2.50
+2026-01-30,Harbor,cold brew,12,4.50
+2026-01-30,Harbor,latte,7,4.20
+2026-01-30,Harbor,muffin,9,2.95
+2026-01-30,Harbor,cold brew,9,4.50
+2026-01-30,Harbor,latte,1,4.20
+2026-01-30,Harbor,cold brew,5,4.50
+2026-01-30,Uptown,muffin,1,2.95
+2026-01-30,Uptown,cold brew,8,4.50
+2026-01-30,Uptown,tea,9,2.50
+2026-01-30,Uptown,cold brew,7,4.50
+2026-01-30,Airport,espresso,10,2.80
+2026-01-30,Airport,cold brew,12,4.50
+2026-01-30,Airport,tea,8,2.50
+2026-01-30,Airport,muffin,5,2.95
+2026-01-30,Airport,cold brew,2,4.50
+2026-01-31,Downtown,cold brew,2,4.50
+2026-01-31,Downtown,croissant,12,3.25
+2026-01-31,Downtown,latte,1,4.20
+2026-01-31,Downtown,cold brew,8,4.50
+2026-01-31,Downtown,cappuccino,10,4.00
+2026-01-31,Downtown,muffin,2,2.95
+2026-01-31,Harbor,croissant,5,3.25
+2026-01-31,Harbor,cold brew,1,4.50
+2026-01-31,Harbor,tea,6,2.50
+2026-01-31,Harbor,cappuccino,6,4.00
+2026-01-31,Harbor,croissant,11,3.25
+2026-01-31,Uptown,cold brew,5,4.50
+2026-01-31,Uptown,cappuccino,6,4.00
+2026-01-31,Uptown,cold brew,10,4.50
+2026-01-31,Uptown,croissant,4,3.25
+2026-01-31,Uptown,cold brew,3,4.50
+2026-01-31,Airport,croissant,2,3.25
+2026-01-31,Airport,cappuccino,6,4.00
+2026-01-31,Airport,tea,12,2.50
+2026-01-31,Airport,cappuccino,8,4.00
+2026-01-31,Airport,croissant,6,3.25

@@ -1,0 +1,6 @@
+$ Rscript compare.R
+    store sales revenue
+   Uptown   161 3784.50
+   Harbor   155 3589.55
+ Downtown   159 3553.40
+  Airport   158 3419.20
